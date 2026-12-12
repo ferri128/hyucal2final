@@ -1,0 +1,121 @@
+%% ======================================================================
+% Unit 9  §13.5  회전과 발산
+%% ======================================================================
+\unit{§13.5}{회전과 발산}{회전과 발산 {\normalfont(§13.5)}}{Curl and Divergence}{§13.5\quad 회전과 발산}
+
+\section{핵심 개념}
+
+\begin{defbox}{벡터 미분 연산자 {\mdseries\color{navy!65}(The Del Operator)}}
+\[
+\nabla=\mathbf{i}\frac{\partial}{\partial x}+\mathbf{j}\frac{\partial}{\partial y}+\mathbf{k}\frac{\partial}{\partial z}.
+\]
+
+\end{defbox}
+\begin{defbox}{회전 {\mdseries\color{navy!65}(Curl)}}
+$\mathbf{F}=\langle P,Q,R\rangle$의 회전은 \textbf{벡터장}이다. $\partial_x=\partial/\partial x$로 줄여 쓰고 나머지 편미분도 같은 방식으로 쓴다.
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\operatorname{curl}\mathbf{F}&=\nabla\times\mathbf{F}=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ \partial_x&\partial_y&\partial_z\\P&Q&R\end{vmatrix} \\
+  &=(R_y-Q_z)\mathbf{i}+(P_z-R_x)\mathbf{j}+(Q_x-P_y)\mathbf{k}.
+\end{aligned}
+$
+\end{keyformula}
+
+$f$가 연속인 2계 편도함수를 가지면 $\operatorname{curl}(\nabla f)=\mathbf{0}$이다. $\operatorname{curl}\mathbf{F}=\mathbf{0}$인 장을 비회전장(irrotational field)이라 한다.
+
+\textbf{보존장 판정법}\enspace $\mathbb{R}^3$ 전체를 포함해 $\mathbb{R}^3$의 어느 열린 단순연결 영역에서든 $C^1$ 벡터장이 보존적일 필요충분조건은 회전이 모든 점에서 0인 것이다.
+
+\end{defbox}
+\begin{defbox}{발산 {\mdseries\color{navy!65}(Divergence)}}
+발산은 스칼라장(scalar field)이다.
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\operatorname{div} \mathbf{F} &= \nabla \cdot \mathbf{F} \\
+  &= \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}
+\end{aligned}
+$
+\end{keyformula}
+
+$\mathbf{F}$의 성분이 연속인 2계 편도함수를 가지면 $\operatorname{div}(\operatorname{curl}\mathbf{F})=0$이다. $\operatorname{div}\mathbf{F}=0$인 속도장은 비압축성 흐름(incompressible flow)을 나타낸다.
+
+\end{defbox}
+\begin{defbox}{라플라스 연산자 {\mdseries\color{navy!65}(Laplace Operator)}}
+\[
+\begin{aligned}
+\nabla^2 f &= \operatorname{div}(\nabla f) \\
+  &= \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}
+\end{aligned}
+\]
+
+\end{defbox}
+\begin{thmbox}{그린 정리의 벡터 형식 {\mdseries\color{navy!65}(Vector Forms of Green's Theorem)}}
+평면 벡터장 $\mathbf{F}=\langle P,Q\rangle$의 회전은 $\langle P,Q,0\rangle$으로 확장하여 계산한다. $C=\partial D$가 양의 방향이고 $\mathbf{n}$이 바깥 단위법선벡터이면 접선 형식(tangential form)과 법선 형식(normal form)은 각각 다음과 같다.
+\[
+\begin{aligned}
+\oint_C\mathbf{F}\cdot d\mathbf{r}&=\iint_D(\operatorname{curl}\mathbf{F})\cdot\mathbf{k}\,dA, \\
+\oint_C\mathbf{F}\cdot\mathbf{n}\,ds&=\iint_D\operatorname{div}\mathbf{F}\,dA.
+\end{aligned}
+\]
+
+\end{thmbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-curl-div}
+\end{adjustbox}
+\caption{회전, 원천, 싱크. (a) $(-y,x)$: $\operatorname{div}=0$, $(\operatorname{curl})_z=2$이며 작은 바람개비가 반시계 방향으로 돈다. (b) $(x,y)$: $\operatorname{div}=2>0$, $\operatorname{curl}=\mathbf{0}$이며 작은 원마다 알짜 흐름이 나간다(원천). (c) $(-x,-y)$: $\operatorname{div}=-2<0$, $\operatorname{curl}=\mathbf{0}$이며 알짜 흐름이 들어온다(싱크).}
+\label{fig:ko:fig-curl-div}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{회전을 이용한 보존장 판정}
+$\mathbf{F}(x, y, z) = y^2 z^3 \mathbf{i} + 2xyz^3 \mathbf{j} + 3xy^2 z^2 \mathbf{k}$가 보존적임을 보이고 퍼텐셜 함수 $f$를 구하시오.
+
+\end{example}
+\solution
+\[
+\begin{aligned}
+\operatorname{curl}\mathbf{F} &=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\\partial_x&\partial_y&\partial_z\\y^2z^3&2xyz^3&3xy^2z^2\end{vmatrix} \\
+  &=(6xyz^2-6xyz^2)\mathbf{i}-(3y^2z^2-3y^2z^2)\mathbf{j} \\
+  &\quad +(2yz^3-2yz^3)\mathbf{k}=\mathbf{0}.
+\end{aligned}
+\]
+
+정의역이 $\mathbb{R}^3$ 전체이고 $\operatorname{curl} \mathbf{F} = \mathbf{0}$이므로 보존적이다.
+
+첫 번째 성분을 적분한 뒤 나머지 두 편도함수를 비교한다.
+\[
+\begin{aligned}
+f_x&=y^2z^3,\qquad f=xy^2z^3+g(y,z), \\
+f_y&=2xyz^3+g_y=2xyz^3,\qquad g_y=0,\quad g(y,z)=h(z), \\
+f_z&=3xy^2z^2+h'(z)=3xy^2z^2,\qquad h'(z)=0, \\
+f(x,y,z)&= \boxed{xy^2z^3+K}.
+\end{aligned}
+\]
+
+\begin{example}{주어진 벡터장이 다른 장의 회전일 수 있을까?}
+$\mathbf{F}(x,y,z)=xz\mathbf{i}+xyz\mathbf{j}-y^2\mathbf{k}$의 $\operatorname{div}\mathbf{F}$를 구하고, $\mathbf{F}=\operatorname{curl}\mathbf{G}$를 만족하면서 2계 편도함수가 연속인 벡터장 $\mathbf{G}$가 존재하지 않음을 보이시오.
+
+\end{example}
+\solution
+\[
+\begin{aligned}
+\operatorname{div} \mathbf{F} &= \frac{\partial}{\partial x}(xz) + \frac{\partial}{\partial y}(xyz) + \frac{\partial}{\partial z}(-y^2) \\
+  &= \boxed{z(1+x)} \not\equiv 0
+\end{aligned}
+\]
+
+만약 $\mathbf{F} = \operatorname{curl} \mathbf{G}$라면 $\operatorname{div} \mathbf{F} = \operatorname{div}(\operatorname{curl} \mathbf{G}) = 0$이어야 하므로 모순이다. 따라서 그러한 $\mathbf{G}$는 존재하지 않는다.
+
+\section[더 생각해 보기 — 회전과 발산은 서로 독립적일까?]{더 생각해 보기}
+\begin{thinkbox}{회전과 발산은 서로 독립적일까?}
+
+평면에서 $\mathbf{F}=(-y,x)$는 발산이 0이고 회전의 $z$성분은 2다. $\mathbf{G}=(x,y)$는 발산이 2이고 회전은 0이다. 단위원에서 첫 장은 접선 방향으로만 흐르고 둘째 장은 바깥으로만 흐른다. 예제 2의 $z(1+x)$는 일부 점에서 0이지만 $(0,0,1)$에서 1이므로 항등적으로 0일 수 없다.
+
+\end{thinkbox}

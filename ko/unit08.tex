@@ -1,0 +1,93 @@
+%% ======================================================================
+% Unit 8  §13.4  그린 정리
+%% ======================================================================
+\unit{§13.4}{그린 정리}{그린 정리 {\normalfont(§13.4)}}{Green's Theorem}{§13.4\quad 그린 정리}
+
+\section{핵심 개념}
+
+\begin{defbox}{양의 방향 {\mdseries\color{navy!65}(Positive Orientation)}}
+경계곡선 $C$를 따라갈 때 영역 $D$가 항상 왼쪽에 놓이는 방향이 양의 방향이다. 하나의 단순 닫힌 곡선에서는 반시계 방향이다.
+
+\end{defbox}
+\begin{thmbox}{그린 정리 {\mdseries\color{navy!65}(Green's Theorem)}}
+\hyp $C$가 양의 방향을 갖는 조각별로 매끄러운 단순 닫힌 곡선이고 $D$가 이 곡선으로 둘러싸인 영역이라 하자. $P$와 $Q$가 이 영역과 경계를 포함하는 열린 집합에서 연속인 1계 편도함수를 가지면 다음이 성립한다.
+
+\conc
+\[
+\oint_C(P\,dx+Q\,dy)=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA.
+\]
+
+\end{thmbox}
+\concepthead{넓이 공식 {\mdseries\color{navy!65}(Area Formulas)}}
+$P$와 $Q$를 $Q_x-P_y=1$이 되도록 택하면 다음 세 가지 넓이 공식을 얻는다.
+
+\begin{keyformula}
+$\displaystyle
+A(D)=\oint_C x\,dy=-\oint_C y\,dx=\frac{1}{2}\oint_C(x\,dy-y\,dx).
+$
+\end{keyformula}
+
+\begin{caution}
+구멍이 있는 영역에서는 바깥 경계 $C_1$을 반시계 방향으로, 안쪽 경계 $C_2$를 시계 방향으로 돈다. 그러면 모든 경계에서 영역이 왼쪽에 놓이므로 그린 정리를 그대로 쓸 수 있다.
+\end{caution}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-green-orientation}
+\end{adjustbox}
+\caption{양의 방향은 영역을 왼쪽에 둔다. (a) 단순한 영역: 경계를 반시계 방향으로 돈다. (b) 구멍이 있는 영역(예제 8.2): 바깥 곡선 $C$는 반시계 방향, 안쪽 원은 시계 방향으로 돈다. 즉 $\partial D=C\cup(-C^{\prime})$이다.}
+\label{fig:ko:fig-green-orientation}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{원판의 넓이를 이용한 순환 계산}
+$C$가 양의 방향으로 도는 원 $x^2+y^2=9$일 때 다음 적분을 구하시오.
+\[
+\oint_C\left[(3y-e^{\sin x})\,dx+(7x+\sqrt{y^4+1})\,dy\right].
+\]
+
+\end{example}
+\solution
+
+$P = 3y - e^{\sin x}, \; Q = 7x + \sqrt{y^4 + 1}$이므로 $Q_x = 7, \; P_y = 3$이다.
+
+반지름이 3인 원판 $D$에 그린 정리를 적용한다.
+\[
+\oint_C(P\,dx+Q\,dy)=\iint_D(7-3)\,dA=4A(D)=4\pi(3)^2= \boxed{36\pi}
+\]
+
+\begin{example}{구멍이 있는 영역}
+$\mathbf{F}(x, y) = \frac{-y\mathbf{i} + x\mathbf{j}}{x^2 + y^2}$일 때, 원점을 내부에 두고 원점을 지나지 않는 조각별로 매끄러운 단순 닫힌 곡선 $C$를 양의 방향으로 돌면 $\oint_C \mathbf{F} \cdot d\mathbf{r} = 2\pi$임을 보이시오.
+
+\end{example}
+\solution
+
+원점에서 $\mathbf{F}$가 정의되지 않으므로, $C$ 내부에 원점이 중심이고 반지름이 $a$인 작은 원 $C'$(반시계 방향)을 잡는다. $C$와 $C'$ 사이의 영역을 $D$라 하면 $\partial D = C \cup (-C')$이다.
+
+영역 $D$에서 $Q_x=(y^2-x^2)/(x^2+y^2)^2=P_y$이므로 그린 정리에 따라 다음을 얻는다.
+\[
+\begin{aligned}
+\int_C \mathbf{F}\cdot d\mathbf{r}+\int_{-C'}\mathbf{F}\cdot d\mathbf{r}&=\iint_D (Q_x-P_y)\,dA=0, \\
+\int_C\mathbf{F}\cdot d\mathbf{r}&=\int_{C'}\mathbf{F}\cdot d\mathbf{r}.
+\end{aligned}
+\]
+
+작은 원을 $\mathbf{r}(t)=a\cos t\,\mathbf{i}+a\sin t\,\mathbf{j}$로 매개화한다. 범위는 $0\le t\le2\pi$이다.
+\[
+\begin{aligned}
+\int_{C'} \mathbf{F} \cdot d\mathbf{r} &= \int_0^{2\pi} \frac{(-a\sin t)(-a\sin t) + (a\cos t)(a\cos t)}{a^2} \, dt \\
+  &= \int_0^{2\pi} 1 \, dt = \boxed{2\pi}
+\end{aligned}
+\]
+
+\section[더 생각해 보기 — 구멍이 있으면 항상 보존장이 아닐까?]{더 생각해 보기}
+\begin{thinkbox}{구멍이 있으면 항상 보존장이 아닐까?}
+
+원점을 뺀 평면에서 예제 2의 장은 원점을 감싸는 원을 반시계 방향으로 한 바퀴 돌 때 순환이 $2\pi$이므로 보존장이 아니다. 같은 정의역에서 $\mathbf{G}=(x,y)/(x^2+y^2)$는 $\frac{1}{2}\ln(x^2+y^2)$의 기울기이므로 보존장이다. 구멍이 있으면 $P_y=Q_x$만으로 결론을 내릴 수 없다.
+
+\textbf{유량 형식의 부호}\enspace 양의 방향으로 걸을 때 바깥은 오른쪽이다. 접선 변위 $(dx,dy)$를 시계 방향으로 $90^\circ$ 돌리면 $\mathbf{n}\,ds=(dy,-dx)$이므로 바깥 유량은 $\oint_C(P\,dy-Q\,dx)$이다.
+
+\end{thinkbox}

@@ -1,0 +1,93 @@
+%% ======================================================================
+% Unit 8  §13.4  Green's Theorem
+%% ======================================================================
+\unit{§13.4}{Green's Theorem}{Green's Theorem {\normalfont(§13.4)}}{}{§13.4\quad Green's Theorem}
+
+\section{Key Concepts}
+
+\begin{defbox}{Positive Orientation}
+Traverse the boundary $C$ so that the region $D$ stays on your left. For a single simple closed curve, this means traveling counterclockwise.
+
+\end{defbox}
+\begin{thmbox}{Green's Theorem}
+\hyp Suppose $C$ is a positively oriented, piecewise smooth, simple closed curve enclosing $D$. If $P$ and $Q$ have continuous first partial derivatives on an open set containing the region and its boundary, then
+
+\conc
+\[
+\oint_C(P\,dx+Q\,dy)=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA.
+\]
+
+\end{thmbox}
+\concepthead{Area Formulas}
+Choose $P$ and $Q$ so that $Q_x-P_y=1$. Three useful choices give
+
+\begin{keyformula}
+$\displaystyle
+A(D)=\oint_C x\,dy=-\oint_C y\,dx=\frac{1}{2}\oint_C(x\,dy-y\,dx).
+$
+\end{keyformula}
+
+\begin{caution}
+For a region with holes, traverse the outer boundary $C_1$ counterclockwise and each inner boundary $C_2$ clockwise. This keeps the region on the left along every boundary component.
+\end{caution}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-green-orientation}
+\end{adjustbox}
+\caption{Positive orientation keeps the region on the left. (a) A simple region: the boundary is traversed counterclockwise. (b) A region with a hole (Example 8.2): the outer curve $C$ is counterclockwise and the inner circle is traversed clockwise, i.e.\ $\partial D=C\cup(-C^{\prime})$.}
+\label{fig:en:fig-green-orientation}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{Worked Examples}
+
+\begin{example}{Circulation around a Circle}
+Let $C$ be the positively oriented circle $x^2+y^2=9$. Evaluate
+\[
+\oint_C\left[(3y-e^{\sin x})\,dx+(7x+\sqrt{y^4+1})\,dy\right].
+\]
+
+\end{example}
+\solution
+
+For $P = 3y - e^{\sin x}, \; Q = 7x + \sqrt{y^4 + 1}$, we have $Q_x = 7, \; P_y = 3$.
+
+Apply Green's theorem to the disk $D$ of radius 3.
+\[
+\oint_C(P\,dx+Q\,dy)=\iint_D(7-3)\,dA=4A(D)=4\pi(3)^2= \boxed{36\pi}
+\]
+
+\begin{example}{A Region with a Hole}
+Let $\mathbf{F}(x, y) = \frac{-y\mathbf{i} + x\mathbf{j}}{x^2 + y^2}$. Show that every positively oriented, piecewise smooth, simple closed curve $C$ enclosing the origin without passing through it satisfies $\oint_C \mathbf{F} \cdot d\mathbf{r} = 2\pi$.
+
+\end{example}
+\solution
+
+The field $\mathbf{F}$ is undefined at the origin. Inside $C$, choose a small counterclockwise circle $C'$ of radius $a$ centered at the origin. The region $D$ between $C$ and $C'$ has oriented boundary $\partial D = C \cup (-C')$.
+
+Throughout $D$, we have $Q_x=(y^2-x^2)/(x^2+y^2)^2=P_y$. Green's theorem gives
+\[
+\begin{aligned}
+\int_C \mathbf{F}\cdot d\mathbf{r}+\int_{-C'}\mathbf{F}\cdot d\mathbf{r}&=\iint_D (Q_x-P_y)\,dA=0, \\
+\int_C\mathbf{F}\cdot d\mathbf{r}&=\int_{C'}\mathbf{F}\cdot d\mathbf{r}.
+\end{aligned}
+\]
+
+Parametrize the small circle by $\mathbf{r}(t)=a\cos t\,\mathbf{i}+a\sin t\,\mathbf{j}$ for $0\le t\le2\pi$. Then
+\[
+\begin{aligned}
+\int_{C'} \mathbf{F} \cdot d\mathbf{r} &= \int_0^{2\pi} \frac{(-a\sin t)(-a\sin t) + (a\cos t)(a\cos t)}{a^2} \, dt \\
+  &= \int_0^{2\pi} 1 \, dt = \boxed{2\pi}
+\end{aligned}
+\]
+
+\section[Think Further — Does a hole rule out a conservative field?]{Think Further}
+\begin{thinkbox}{Does a hole rule out a conservative field?}
+
+On the plane with the origin removed, the field in Example 2 has circulation $2\pi$ around a counterclockwise circle enclosing the origin, so it is not conservative. On the same domain, $\mathbf{G}=(x,y)/(x^2+y^2)$ is the gradient of $\frac{1}{2}\ln(x^2+y^2)$ and therefore is conservative. With a hole in the domain, $P_y=Q_x$ alone is inconclusive.
+
+\textbf{Sign of the flux.} For a positively oriented boundary, the outward side is on the right. Rotate the tangent displacement $(dx,dy)$ clockwise by $90^\circ$ to get $\mathbf{n}\,ds=(dy,-dx)$. The outward flux is $\oint_C(P\,dy-Q\,dx)$.
+
+\end{thinkbox}

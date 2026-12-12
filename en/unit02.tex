@@ -1,0 +1,133 @@
+%% ======================================================================
+% Unit 2  §12.5  Triple Integrals
+%% ======================================================================
+\unit{§12.5}{Triple Integrals}{Triple Integrals {\normalfont(§12.5)}}{}{§12.5\quad Triple Integrals}
+
+\section{Key Concepts}
+
+\begin{thmbox}{Fubini's Theorem}
+\hyp If $f$ is continuous on a rectangular box $B = [a, b] \times [c, d] \times [r, s]$, all six orders of integration give the same value. For example,
+
+\conc
+\[
+\iiint_B f(x, y, z) \, dV = \int_r^s \int_c^d \int_a^b f(x, y, z) \, dx \, dy \, dz
+\]
+
+\end{thmbox}
+\concepthead{Projections of a Solid}
+Project the solid $E$ onto a coordinate plane to obtain $D$. Integrate first in the direction perpendicular to that plane.
+
+\concepthead{Type 1 · Projection onto the $xy$-plane}
+\[
+E=\{(x,y,z)\mid (x,y)\in D,\ u_1(x,y)\le z\le u_2(x,y)\}.
+\]
+
+\begin{keyformula}
+$\displaystyle
+\iiint_E f(x, y, z) \, dV = \iint_D \left[ \int_{u_1(x, y)}^{u_2(x, y)} f(x, y, z) \, dz \right] dA
+$
+\end{keyformula}
+
+\concepthead{Type 2 · Projection onto the $yz$-plane}
+\[
+E=\{(x,y,z)\mid (y,z)\in D,\ u_1(y,z)\le x\le u_2(y,z)\}.
+\]
+
+\begin{keyformula}
+$\displaystyle
+\iiint_E f(x, y, z) \, dV = \iint_D \left[ \int_{u_1(y, z)}^{u_2(y, z)} f(x, y, z) \, dx \right] dA
+$
+\end{keyformula}
+
+\concepthead{Type 3 · Projection onto the $xz$-plane}
+\[
+E=\{(x,y,z)\mid (x,z)\in D,\ u_1(x,z)\le y\le u_2(x,z)\}.
+\]
+
+\begin{keyformula}
+$\displaystyle
+\iiint_E f(x, y, z) \, dV = \iint_D \left[ \int_{u_1(x, z)}^{u_2(x, z)} f(x, y, z) \, dy \right] dA
+$
+\end{keyformula}
+
+\begin{caution}
+In an iterated triple integral, the innermost limits may depend on two variables and the middle limits on one. The outermost limits must be constant.
+\end{caution}
+
+Integrating $1$ gives the volume $V(E)=\iiint_E 1\,dV$.
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-triple-types}
+\end{adjustbox}
+\caption{One solid, three descriptions. The tetrahedron $x,y,z\ge0,\ x+y+z\le1$ projected onto (a) the $xy$-plane (Type 1: integrate $dz$ first), (b) the $yz$-plane (Type 2: $dx$ first), and (c) the $xz$-plane (Type 3: $dy$ first). The arrow shows the direction of the innermost integration, from the lower surface $u_1$ to the upper surface $u_2$.}
+\label{fig:en:fig-triple-types}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{Worked Examples}
+
+\begin{example}{A Type 1 Tetrahedron}
+The planes $x = 0, \; y = 0, \; z = 0, \; x + y + z = 1$ bound a tetrahedron $E$. Evaluate $\iiint_E z \, dV$.
+
+\end{example}
+\solution
+
+The lower and upper faces are $z = 0$ and $z = 1 - x - y$. The projection $D$ onto the $xy$-plane is the triangle $0 \le x \le 1, \; 0 \le y \le 1 - x$.
+\[
+\begin{aligned}
+\iiint_E z \, dV &= \int_0^1 \int_0^{1-x} \int_0^{1-x-y} z \, dz \, dy \, dx \\
+  &= \frac{1}{2} \int_0^1 \int_0^{1-x} (1 - x - y)^2 \, dy \, dx \\
+  &= \frac{1}{2} \int_0^1 \left[ -\frac{(1 - x - y)^3}{3} \right]_{y=0}^{y=1-x} dx \\
+  &= \frac{1}{6} \int_0^1 (1 - x)^3 \, dx \\
+  &= \frac{1}{6} \left[ -\frac{(1 - x)^4}{4} \right]_0^1 = \boxed{\frac{1}{24}}
+\end{aligned}
+\]
+
+\begin{figure}[tbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-triple-paraboloid-y}
+\end{adjustbox}
+\caption{Example 2.2 as a Type 3 solid. For each point of the disk $D_3$ in the $xz$-plane, $y$ runs from the paraboloid $y=x^2+z^2$ to the plane $y=4$.}
+\label{fig:en:fig-triple-paraboloid-y}
+\end{figure}
+
+\begin{example}{Polar Coordinates in the \texorpdfstring{$xz$}{xz}-Plane}
+The paraboloid $y = x^2 + z^2$ and the plane $y = 4$ enclose a solid $E$. Evaluate $\iiint_E \sqrt{x^2 + z^2} \, dV$.
+
+\end{example}
+\solution
+
+Use a Type 3 description. The lower and upper limits for $y$ are $x^2+z^2$ and $4$. The projection onto the $xz$-plane is the disk $D_3=\{(x,z)\mid x^2+z^2\le4\}$.
+\[
+\begin{aligned}
+I &= \iiint_E \sqrt{x^2 + z^2} \, dV \\
+  &= \iint_{D_3} \left[ \int_{x^2+z^2}^4 \sqrt{x^2 + z^2} \, dy \right] dA \\
+  &= \iint_{D_3} (4 - x^2 - z^2)\sqrt{x^2 + z^2} \, dA
+\end{aligned}
+\]
+
+Use polar coordinates in the $xz$-plane with $x=r\cos\theta,\ z=r\sin\theta$ and $0\le r\le2,\ 0\le\theta\le2\pi$. Here the radius measures distance to the $y$-axis.
+\[
+\begin{aligned}
+I &= \int_0^{2\pi} \int_0^2 (4-r^2)\cdot r\cdot r\,dr\,d\theta \\
+  &= 2\pi\left[\frac{4r^3}{3}-\frac{r^5}{5}\right]_0^2 = \boxed{\frac{128\pi}{15}}
+\end{aligned}
+\]
+
+\section[Think Further — How do the bounds change when we change the order of integration?]{Think Further}
+\begin{thinkbox}{How do the bounds change when we change the order of integration?}
+
+Fix $z$ in Example 1. The cross section is the triangle $x,y\ge0,\ x+y\le1-z$ with area $(1-z)^2/2$. Thus
+\[
+\begin{aligned}
+\int_0^1\int_0^{1-z}\int_0^{1-z-x} z\,dy\,dx\,dz &= \frac{1}{2}\int_0^1 z(1-z)^2\,dz \\
+  &= \frac{1}{24}
+\end{aligned}
+\]
+
+Integrating 1 in place of $z$ gives the volume $1/6$. The average height is $(1/24)/(1/6)=1/4$, the height of the centroid of a uniform tetrahedron.
+
+\end{thinkbox}

@@ -1,0 +1,174 @@
+%% ======================================================================
+%% A. 시험 직전 핵심 공식 정리  (Korean)
+%% ======================================================================
+\letteredunit{A}{시험 대비 \quad|\quad A}{시험 직전 핵심 공식 정리}{시험 직전 핵심 공식 정리}{시험 직전 핵심 공식 정리}
+
+1--13단원의 공식을 한곳에 모았다. 각 공식의 가정은 대괄호 안에 적은 단원에서 확인할 수 있다.
+
+\section*{1\quad 좌표계와 야코비안}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.1}좌표계와 야코비안}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.16\linewidth}>{\RaggedRight\arraybackslash}p{0.38\linewidth}>{\RaggedRight\arraybackslash}X}
+\rowcolor{navy}\thead{좌표계} & \thead{변환 공식} & \thead{넓이·부피 요소 (야코비안)} \\
+\rowcolor{softblue}극좌표 [1] & $x=r\cos\theta,\ y=r\sin\theta$, \newline $r^2=x^2+y^2$, $r\ge0$ & $dA=r\,dr\,d\theta$ \newline $\dfrac{\partial(x,y)}{\partial(r,\theta)}=r$ \\
+원기둥좌표 [3] & $x=r\cos\theta,\ y=r\sin\theta,\ z=z$ & $dV=r\,dz\,dr\,d\theta$ \newline $\dfrac{\partial(x,y,z)}{\partial(r,\theta,z)}=r$ \\
+\rowcolor{softblue}구면좌표 [4] & $x=\rho\sin\phi\cos\theta$, $y=\rho\sin\phi\sin\theta$, \newline $z=\rho\cos\phi$, $\rho^2=x^2+y^2+z^2$ \newline $\rho\ge0,\ 0\le\theta\le2\pi,\ 0\le\phi\le\pi$ & $dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$ \newline $\left|\dfrac{\partial(x,y,z)}{\partial(\rho,\theta,\phi)}\right|=\rho^2\sin\phi$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+자주 쓰는 관계: $r=\rho\sin\phi$($z$축까지의 거리), $z=\rho\cos\phi$. 원뿔 $z=\sqrt{x^2+y^2}$은 $\phi=\pi/4$, 구 $x^2+y^2+z^2=a^2$은 $\rho=a$, 구 $x^2+y^2+z^2=2az$는 $\rho=2a\cos\phi$, 원 $x^2+y^2=2ax$는 $r=2a\cos\theta$이다.
+
+\section*{2\quad 이중적분과 삼중적분}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.2}이중적분과 삼중적분}
+
+\begin{keyformula}
+$\displaystyle
+\iint_D f\,dA=\int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta,
+\qquad A(D)=\int_\alpha^\beta \frac12[h(\theta)]^2\,d\theta
+$
+\end{keyformula}
+
+\begin{keyformula}
+$\displaystyle
+\iiint_E f\,dV=\iint_D\left[\int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z)\,dz\right]dA
+\qquad\text{(제1형; 제2형·제3형도 같은 방식)}
+$
+\end{keyformula}
+
+\begin{itemize}
+\item 넓이 $A(D)=\iint_D 1\,dA$, \ 부피 $V(E)=\iiint_E 1\,dV$, \ 질량 $m=\iiint_E \delta\,dV$. [1, 2, 3]
+\item 반복적분의 한계: 가장 안쪽은 두 변수까지, 중간은 한 변수까지 의존할 수 있고, 가장 바깥은 상수이다. [2]
+\item 구면 쐐기: $\displaystyle\iiint_E f\,dV=\int_c^d\int_\alpha^\beta\int_a^b \widetilde f(\rho,\theta,\phi)\,\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$. [4]
+\end{itemize}
+
+\section*{3\quad 기울기, 회전, 발산}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.3}기울기, 회전, 발산}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.17\linewidth}>{\centering\arraybackslash}X>{\RaggedRight\arraybackslash}p{0.2\linewidth}}
+\rowcolor{navy}\thead{연산} & \thead{공식 ($\mathbf{F}=\langle P,Q,R\rangle$)} & \thead{결과의 종류} \\
+\rowcolor{softblue}기울기 [5] & $\nabla f=f_x\mathbf{i}+f_y\mathbf{j}+f_z\mathbf{k}$ & 벡터장 \\
+회전 [9] & $\nabla\times\mathbf{F}=(R_y-Q_z)\mathbf{i}+(P_z-R_x)\mathbf{j}+(Q_x-P_y)\mathbf{k}$ & 벡터장 \\
+\rowcolor{softblue}발산 [9] & $\nabla\cdot\mathbf{F}=P_x+Q_y+R_z$ & 스칼라장 \\
+라플라스 연산자 [9] & $\nabla^2 f=\operatorname{div}(\nabla f)=f_{xx}+f_{yy}+f_{zz}$ & 스칼라장 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+항등식($C^2$ 함수와 벡터장): \ $\operatorname{curl}(\nabla f)=\mathbf{0}$, \quad $\operatorname{div}(\operatorname{curl}\mathbf{F})=0$.
+
+평면 벡터장: $\operatorname{curl}\langle P,Q,0\rangle=(Q_x-P_y)\mathbf{k}$.
+
+\section*{4\quad 선적분}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.4}선적분}
+
+$C$: $\mathbf{r}(t)$, $a\le t\le b$일 때 \quad $ds=\|\mathbf{r}'(t)\|\,dt$(길이), \quad $d\mathbf{r}=\mathbf{r}'(t)\,dt$(방향을 가진 변위). [6]
+
+\begin{keyformula}
+$\displaystyle
+\begin{gathered}
+\int_C f\,ds=\int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt
+\\[6pt]
+\int_C\mathbf{F}\cdot d\mathbf{r}=\int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt=\int_C P\,dx+Q\,dy+R\,dz
+\end{gathered}
+$
+\end{keyformula}
+
+\begin{itemize}
+\item 방향을 뒤집으면 $\int_{-C} f\,ds=\int_C f\,ds$이지만 $\int_{-C}\mathbf{F}\cdot d\mathbf{r}=-\int_C\mathbf{F}\cdot d\mathbf{r}$이다. [6]
+\item $\mathbf{r}_0$에서 $\mathbf{r}_1$까지의 선분: $\mathbf{r}(t)=(1-t)\mathbf{r}_0+t\mathbf{r}_1$, $0\le t\le1$. [6]
+\item 일 $=\int_C\mathbf{F}\cdot\mathbf{T}\,ds$. 평면의 닫힌 곡선을 지나는 바깥 유량 $=\oint_C\mathbf{F}\cdot\mathbf{n}\,ds=\oint_C(P\,dy-Q\,dx)$. [6, 8]
+\end{itemize}
+
+\section*{5\quad 보존장과 퍼텐셜 함수}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.5}보존장과 퍼텐셜 함수}
+
+\begin{keyformula}
+$\displaystyle
+\int_C\nabla f\cdot d\mathbf{r}=f(\mathbf{r}(b))-f(\mathbf{r}(a))
+\qquad\Longrightarrow\qquad \oint_C\nabla f\cdot d\mathbf{r}=0
+$
+\end{keyformula}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.18\linewidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X}
+\rowcolor{navy}\thead{} & \thead{필요조건 (항상 성립)} & \thead{충분조건이 되는 경우} \\
+\rowcolor{softblue}$\mathbb{R}^2$에서 [7] & $P_y=Q_x$ & $D$가 열린 단순연결 영역이고 $\mathbf{F}\in C^1$ \\
+$\mathbb{R}^3$에서 [9] & $\operatorname{curl}\mathbf{F}=\mathbf{0}$ & $D$가 열린 단순연결 영역이고 $\mathbf{F}\in C^1$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{퍼텐셜 함수 구하기} [7, 9]. (1) $f_x=P$를 $x$에 대해 적분: $f=\int P\,dx+g(y,z)$. (2) $y$로 미분해 $Q$와 비교하고 $g_y$를 구해 적분: $g=\dots+h(z)$. (3) $z$로 미분해 $R$과 비교하여 $h'(z)$를 구한다. (4) 검산: $\nabla f=\mathbf{F}$. \ 물리에서는 $\mathbf{F}=-\nabla U$이므로 일 $=U(A)-U(B)$이다.
+
+\section*{6\quad 그린 정리}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.6}그린 정리}
+
+$C=\partial D$는 양의 방향(영역이 왼쪽), 조각별로 매끄러운 단순 닫힌 곡선이고 $P,Q$는 $D$를 포함하는 열린 집합에서 $C^1$이다. [8, 9]
+
+\begin{keyformula}
+$\displaystyle
+\oint_C P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA,
+\qquad
+\oint_C\mathbf{F}\cdot\mathbf{n}\,ds=\iint_D\operatorname{div}\mathbf{F}\,dA
+$
+\end{keyformula}
+
+넓이: $A(D)=\oint_C x\,dy=-\oint_C y\,dx=\frac12\oint_C(x\,dy-y\,dx)$. \ 구멍이 있으면 바깥 경계는 반시계 방향, 안쪽 경계는 시계 방향이다.
+
+\section*{7\quad 매개곡면과 곡면의 넓이}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.7}매개곡면과 곡면의 넓이}
+
+\begin{keyformula}
+$\displaystyle
+\begin{gathered}
+A(S)=\iint_D\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA,
+\\[6pt]
+\text{그래프 } z=g(x,y):\ A(S)=\iint_D\sqrt{1+g_x^2+g_y^2}\,dA
+\end{gathered}
+$
+\end{keyformula}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.2\linewidth}>{\centering\arraybackslash}X>{\centering\arraybackslash}p{0.27\linewidth}}
+\rowcolor{navy}\thead{곡면} & \thead{매개화} & \thead{$\mathbf{r}_u\times\mathbf{r}_v$의 방향과 크기} \\
+\rowcolor{softblue}구면 $\rho=a$ & $\langle a\sin\phi\cos\theta,a\sin\phi\sin\theta,a\cos\phi\rangle$ & $\mathbf{r}_\phi\times\mathbf{r}_\theta$ 바깥쪽, \ $a^2\sin\phi$ \\
+원기둥 $r=a$ & $\langle a\cos\theta,a\sin\theta,z\rangle$ & $\mathbf{r}_\theta\times\mathbf{r}_z$ 바깥쪽, \ $a$ \\
+\rowcolor{softblue}그래프 $z=g(x,y)$ & $\langle x,y,g(x,y)\rangle$ & $\langle-g_x,-g_y,1\rangle$ 위쪽, \ $\sqrt{1+g_x^2+g_y^2}$ \\
+평면 & $\mathbf{r}_0+u\mathbf{a}+v\mathbf{b}$ & $\mathbf{a}\times\mathbf{b}$, \ $\|\mathbf{a}\times\mathbf{b}\|$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{8\quad 면적분과 유량}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.8}면적분과 유량}
+
+\begin{keyformula}
+$\displaystyle
+\begin{gathered}
+\iint_S f\,dS=\iint_D f(\mathbf{r}(u,v))\,\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA
+\\[6pt]
+\iint_S\mathbf{F}\cdot d\mathbf{S}=\iint_S\mathbf{F}\cdot\mathbf{n}\,dS=\iint_D\mathbf{F}(\mathbf{r}(u,v))\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,dA
+\end{gathered}
+$
+\end{keyformula}
+
+위쪽 방향 그래프 $z=g(x,y)$: \ $\displaystyle\iint_S\mathbf{F}\cdot d\mathbf{S}=\iint_D(-Pg_x-Qg_y+R)\,dA$ \ ($P,Q,R$에 $z=g(x,y)$ 대입, 제곱근 없음). 아래쪽 방향이면 $-1$을 곱한다. [11]
+
+\section*{9\quad 스토크스 정리와 발산 정리}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.9}스토크스 정리와 발산 정리}
+
+\begin{keyformula}
+$\displaystyle
+\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}
+\qquad\qquad
+\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}=\iiint_E\operatorname{div}\mathbf{F}\,dV
+$
+\end{keyformula}
+
+\begin{itemize}
+\item \textbf{스토크스} [12]: $S$는 유향이고 조각별로 매끄러우며, $\partial S$의 방향은 오른손 법칙으로 정한다. $\mathbf{F}$는 $S$를 포함하는 열린 집합에서 $C^1$이다. 유향 경계가 같은 곡면들은 회전의 유량이 같다.
+\item \textbf{발산} [13]: $E$는 유계 입체, $\partial E$는 닫힌 조각별 매끄러운 곡면이고 방향은 \emph{바깥쪽}이다. $\mathbf{F}$는 $E$를 포함하는 열린 집합에서 $C^1$이다. $\operatorname{div}\mathbf{F}>0$이면 원천, $<0$이면 싱크이다.
+\end{itemize}

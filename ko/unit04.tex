@@ -1,0 +1,125 @@
+%% ======================================================================
+% Unit 4  §12.7  구면좌표에서의 삼중적분
+%% ======================================================================
+\unit{§12.7}{구면좌표에서의 삼중적분}{구면좌표에서의 삼중적분 {\normalfont(§12.7)}}{Triple Integrals in Spherical Coordinates}{§12.7\quad 구면좌표에서의 삼중적분}
+
+\section{핵심 개념}
+
+\begin{defbox}{구면좌표 {\mdseries\color{navy!65}(Spherical Coordinates)}}
+점 $P$의 구면좌표가 $(\rho,\theta,\phi)$이면 원점까지의 거리는 $\rho=|OP|\ge0$이다. 방위각 $\theta$는 원기둥좌표의 각과 같다. 극각 $\phi$는 양의 $z$축과 반직선 $OP$ 사이의 각이다.
+\[
+0\le\theta\le2\pi,\qquad 0\le\phi\le\pi.
+\]
+\[
+\begin{aligned}
+x&=\rho\sin\phi\cos\theta,\qquad y=\rho\sin\phi\sin\theta, \\
+z&=\rho\cos\phi,\qquad \rho^2=x^2+y^2+z^2.
+\end{aligned}
+\]
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-sph-coords}
+\end{adjustbox}
+\caption{구면좌표. $\rho=|OP|$, $\phi$는 양의 $z$축에서 $OP$까지의 각($0\le\phi\le\pi$), $\theta$는 원기둥좌표와 같은 방위각이다. $z$축까지의 거리는 $r=\rho\sin\phi$, 높이는 $z=\rho\cos\phi$이다.}
+\label{fig:ko:fig-sph-coords}
+\end{figure}
+
+\concepthead{주요 곡면 {\mdseries\color{navy!65}(Common Surfaces)}}
+\begin{itemize}
+\item $\rho=c$이고 $c>0$이면 원점이 중심이고 반지름이 $c$인 구면이다.
+\item $\theta=c$는 수직 반평면이다.
+\item $\phi=c$는 $0<c<\pi$이고 $c\ne\pi/2$일 때 원뿔의 한쪽 면이다. $c=\pi/2$이면 $xy$평면이다. $c=0$과 $c=\pi$이면 각각 양과 음의 $z$축 방향 반직선이다.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-sph-element}
+\end{adjustbox}
+\caption{구면좌표의 부피 요소. 세 변은 $d\rho$(반지름 방향), $\rho\,d\phi$(경선 방향), $\rho\sin\phi\,d\theta$(반지름이 $r=\rho\sin\phi$인 위도원 방향)이므로 $dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta$이다.}
+\label{fig:ko:fig-sph-element}
+\end{figure}
+
+\concepthead{구면 쐐기에서의 적분 {\mdseries\color{navy!65}(Integration over a Spherical Wedge)}}
+부피 요소는 $dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$이다. 구면 쐐기(spherical wedge) $E$의 적분 한계는 모두 상수이다.
+\[
+a\le\rho\le b,\qquad \alpha\le\theta\le\beta,\qquad c\le\phi\le d.
+\]
+
+구면좌표로 바꾼 피적분함수를 $\widetilde f$로 쓰면 다음과 같다.
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\widetilde f(\rho,\theta,\phi)&=f(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi), \\
+\iiint_E f\,dV&=\int_c^d\int_\alpha^\beta\int_a^b \widetilde f(\rho,\theta,\phi)\,\rho^2\sin\phi\,d\rho\,d\theta\,d\phi.
+\end{aligned}
+$
+\end{keyformula}
+
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{단위구에서의 적분}
+단위구 $B = \{(x, y, z) \mid x^2 + y^2 + z^2 \le 1\}$에 대하여 $\iiint_B e^{(x^2 + y^2 + z^2)^{3/2}} \, dV$를 계산하시오.
+
+\end{example}
+\solution
+
+$x^2+y^2+z^2=\rho^2$이므로 지수는 $\rho^3$이 된다. 적분 범위는 다음과 같다.
+\[
+0\le\rho\le1,\qquad 0\le\theta\le2\pi,\qquad 0\le\phi\le\pi.
+\]
+
+세 변수에 대한 적분을 각각 분리한다. 반지름에 대한 적분에는 $u=\rho^3$을 대입한다.
+\[
+\begin{aligned}
+\iiint_B e^{(x^2+y^2+z^2)^{3/2}} \, dV &= \int_0^\pi \int_0^{2\pi} \int_0^1 e^{(\rho^2)^{3/2}} \rho^2\sin\phi \, d\rho \, d\theta \, d\phi \\
+  &= \left( \int_0^\pi \sin\phi \, d\phi \right) \left( \int_0^{2\pi} d\theta \right) \left( \int_0^1 \rho^2 e^{\rho^3} \, d\rho \right) \\
+  &= [-\cos\phi]_0^\pi (2\pi) \left[ \frac{1}{3}e^{\rho^3} \right]_0^1 \\
+  &= \boxed{\frac{4\pi}{3}(e - 1)}
+\end{aligned}
+\]
+
+\begin{figure}[tbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-sph-icecream}
+\end{adjustbox}
+\caption{반평면 $\theta=0$에서 본 예제 4.2의 단면(가로축 $r$, 세로축 $z$). 구 $x^2+y^2+(z-\tfrac12)^2=\tfrac14$은 $\rho=\cos\phi$이고 원뿔 $z=r$은 $\phi=\pi/4$이다. 각 $\phi$인 반직선은 $\rho=0$에서 $\rho=\cos\phi$까지 간다.}
+\label{fig:ko:fig-sph-icecream}
+\end{figure}
+
+\begin{example}{원뿔과 구면으로 둘러싸인 입체의 부피}
+원뿔 $z = \sqrt{x^2 + y^2}$ 위와 구 $x^2 + y^2 + z^2 = z$ 내부에 있는 입체 $E$의 부피를 구면좌표로 구하시오.
+
+\end{example}
+\solution
+
+구면의 방정식은 $\rho^2=\rho\cos\phi$이므로 $\rho=0$이거나 $\rho=\cos\phi$이다. 두 번째 해가 각 반직선의 바깥 경계를 나타낸다.
+
+원점을 제외하면 원뿔 $z=\sqrt{x^2+y^2}$에서 $\rho\cos\phi=\rho\sin\phi$이므로 $\phi=\pi/4$이다. 원뿔 위쪽 입체의 범위는 다음과 같다.
+\[
+0\le\theta\le2\pi,\qquad 0\le\phi\le\frac{\pi}{4},\qquad 0\le\rho\le\cos\phi.
+\]
+\[
+\begin{aligned}
+V(E) &= \int_0^{2\pi} \int_0^{\pi/4} \int_0^{\cos\phi} \rho^2\sin\phi \, d\rho \, d\phi \, d\theta \\
+  &= \int_0^{2\pi} d\theta \int_0^{\pi/4} \sin\phi \left[ \frac{\rho^3}{3} \right]_0^{\cos\phi} d\phi \\
+  &= \frac{2\pi}{3} \int_0^{\pi/4} \sin\phi \cos^3\phi \, d\phi \\
+  &= \frac{2\pi}{3} \left[ -\frac{\cos^4\phi}{4} \right]_0^{\pi/4} \\
+  &= \frac{2\pi}{3} \left( -\frac{1}{16} + \frac{1}{4} \right) = \boxed{\frac{\pi}{8}}
+\end{aligned}
+\]
+
+\section[더 생각해 보기 — 원뿔 위쪽에서 왜 \texorpdfstring{$\phi$}{φ}가 작아질까?]{더 생각해 보기}
+\begin{thinkbox}{원뿔 위쪽에서 왜 \texorpdfstring{$\phi$}{φ}가 작아질까?}
+
+$r=\rho\sin\phi$, $z=\rho\cos\phi$이므로 $z\ge r$이면 원점 밖에서 $\cos\phi\ge\sin\phi$이다. 양의 $z$축 위의 점이 포함되는지 확인하면 $0\le\phi\le\pi/4$를 고르기 쉽다.
+
+예제 2의 구는 $x^2+y^2+(z-1/2)^2=1/4$이다. 중심이 원점에서 벗어나므로 바깥 경계 $\rho=\cos\phi$가 각에 따라 달라진다. 부피 요소의 세 길이는 $d\rho$, $\rho\,d\phi$, $\rho\sin\phi\,d\theta$이다. 마지막 길이는 위도원의 반지름이 $r$이기 때문에 생긴다.
+
+\end{thinkbox}

@@ -1,0 +1,36 @@
+% Polar coordinates: (a) point (r,theta); (b) polar rectangle and area element
+\begin{tikzpicture}[scale=1.15, font=\small]
+\begin{scope}
+  \draw[axis] (-0.4,0) -- (3.3,0) node[below] {$x$};
+  \draw[axis] (0,-0.4) -- (0,2.7) node[left] {$y$};
+  \coordinate (P) at (40:2.7);
+  \draw[hidden] (P) -- (P|-0,0);
+  \draw[hidden] (P) -- (P-|0,0);
+  \node[below, font=\footnotesize] at (P|-0,0) {$x=r\cos\theta$};
+  \node[left, font=\footnotesize] at (P-|0,0) {$y=r\sin\theta$};
+  \draw[navy, line width=1.1pt] (0,0) -- node[above left=-1pt, pos=0.55] {$r$} (P);
+  \fill[navy] (P) circle (1.7pt) node[above right=-1pt] {$P(x,y)$};
+  \draw[keyblue, line width=0.9pt, -{Stealth[length=2mm]}] (0.85,0) arc (0:40:0.85);
+  \node[keyblue] at (20:1.12) {$\theta$};
+  \fill (0,0) circle (1pt) node[below left] {$O$};
+  \node[font=\sffamily\small] at (1.45,-1.0) {(a)};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+  \foreach \t in {0,15,...,90} \draw[black!13] (0,0) -- (\t:3.05);
+  \foreach \rr in {0.6,1.2,...,3.0} \draw[black!13] (\rr,0) arc (0:90:\rr);
+  \draw[axis] (-0.4,0) -- (3.3,0) node[below] {$x$};
+  \draw[axis] (0,-0.4) -- (0,3.2) node[left] {$y$};
+  \def\ra{1.8}\def\rb{2.4}\def\ta{30}\def\tb{48}
+  \fill[keyblue!20] (\ta:\ra) -- (\ta:\rb) arc (\ta:\tb:\rb) -- (\tb:\ra) arc (\tb:\ta:\ra) -- cycle;
+  \draw[keyblue, line width=1pt] (\ta:\ra) -- (\ta:\rb) arc (\ta:\tb:\rb) -- (\tb:\ra) arc (\tb:\ta:\ra) -- cycle;
+  \draw[black!55] (0,0) -- (\ta:\ra);
+  \draw[black!55] (0,0) -- (\tb:\ra);
+  \draw[black!70] (\ta:0.75) arc (\ta:\tb:0.75);
+  \node at (39:1.03) {$d\theta$};
+  \node[below right=-1pt] at (\ta:2.1) {$dr$};
+  \node[above right=-2pt] at (39:\rb) {$r\,d\theta$};
+  \node[left=1pt, font=\footnotesize] at (\tb:1.2) {$r$};
+  \node[font=\footnotesize, navy] at (2.4,2.85) {$dA\approx r\,dr\,d\theta$};
+  \node[font=\sffamily\small] at (1.45,-1.0) {(b)};
+\end{scope}
+\end{tikzpicture}

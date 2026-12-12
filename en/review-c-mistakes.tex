@@ -1,0 +1,64 @@
+%% ======================================================================
+%% C. Common Mistakes  (English)
+%% ======================================================================
+\letteredunit{C}{Exam review \quad|\quad C}{Common Mistakes}{Common Mistakes}{Common Mistakes}
+
+Each row shows a tempting but wrong step, the correct step, and the reason. The numbers in brackets point to the unit or example where the idea is developed.
+
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\linewidth}{>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X}
+\rowcolor{navy}\thead{\textcolor{white}{$\times$}\ Wrong approach} & \thead{\textcolor{white}{$\checkmark$}\ Correct approach} & \thead{Why} \\
+\endfirsthead
+\rowcolor{navy}\thead{\textcolor{white}{$\times$}\ Wrong approach} & \thead{\textcolor{white}{$\checkmark$}\ Correct approach} & \thead{Why} \\
+\endhead
+\mistake{1}{Forgetting $r$ in polar coordinates}
+$\displaystyle\iint_D f\,dA=\iint f(r\cos\theta,r\sin\theta)\,dr\,d\theta$
+& $\displaystyle\iint_D f\,dA=\iint f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta$
+& A polar rectangle has sides $dr$ and $r\,d\theta$; the Jacobian is $r$. Check: a disk of radius $a$ must have area $\pi a^2$, not $2\pi a$. [1.3] \\
+\mistake{2}{Forgetting $\rho^2\sin\phi$ in spherical coordinates}
+$dV=d\rho\,d\theta\,d\phi$
+& $dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$
+& The edges are $d\rho$, $\rho\,d\phi$, $\rho\sin\phi\,d\theta$. Check: the unit ball has volume $4\pi/3$; without the factor one gets $2\pi^2$. [4] \\
+\mistake{3}{Confusing $\theta$ and $\phi$}
+$0\le\phi\le2\pi$, \ $z=\rho\sin\phi$, \ or writing the cone $z=r$ as $\theta=\pi/4$
+& $\phi$ is measured from the positive $z$-axis, $0\le\phi\le\pi$; $z=\rho\cos\phi$, $r=\rho\sin\phi$; the cone $z=r$ is $\phi=\pi/4$
+& $\theta$ is the azimuth around the $z$-axis (as in cylindrical coordinates); $\phi$ only needs half a turn, and $\sin\phi\ge0$ on $[0,\pi]$. [4.3] \\
+\mistake{4}{Confusing $ds$ and $d\mathbf{r}$}
+$\int_C f\,ds=\int_a^b f(\mathbf{r}(t))\,dt$, \ or using $\|\mathbf{r}'\|$ inside $\int\mathbf{F}\cdot d\mathbf{r}$
+& $ds=\|\mathbf{r}'(t)\|\,dt$ (a positive length); \ $d\mathbf{r}=\mathbf{r}'(t)\,dt$ (a vector)
+& $ds$ measures length and ignores direction; $d\mathbf{r}$ carries direction, so $\int\mathbf{F}\cdot d\mathbf{r}$ changes sign when $C$ is reversed. [6.3] \\
+\mistake{5}{Confusing $dS$ and $d\mathbf{S}$}
+Flux $=\iint\mathbf{F}\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA$
+& $dS=\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA$, \ $d\mathbf{S}=\mathbf{n}\,dS=(\mathbf{r}_u\times\mathbf{r}_v)\,dA$
+& The unit normal divides by $\|\mathbf{r}_u\times\mathbf{r}_v\|$ and $dS$ multiplies by it; the two factors cancel. [11.3] \\
+\mistake{6}{Confusing curl and divergence}
+``$\operatorname{div}\mathbf{F}=0$, so $\mathbf{F}$ is conservative''
+& Conservative test: $\operatorname{curl}\mathbf{F}=\mathbf{0}$ (a vector). \ $\operatorname{div}\mathbf{F}$ is a scalar used for sources, sinks, and the divergence theorem
+& $(-y,x)$ has $\operatorname{div}=0$ but circulation $2\pi$ around the unit circle, so it is not conservative. [9.3] \\
+\mistake{7}{Skipping the domain check for a conservative field}
+``$P_y=Q_x$ for $\dfrac{(-y,x)}{x^2+y^2}$, so $\oint_C\mathbf{F}\cdot d\mathbf{r}=0$''
+& The domain $\mathbb{R}^2\setminus\{\mathbf{0}\}$ is not simply connected; around the origin the circulation is $2\pi$
+& $P_y=Q_x$ implies conservative only on an open, simply connected domain. [8.2, 8.3] \\
+\mistake{8}{Wrong orientation in Green's theorem}
+Using Green's theorem as stated for a clockwise curve, or for a region with a hole with every boundary counterclockwise
+& Positive orientation: region on the left (outer counterclockwise, inner clockwise). For a clockwise curve, multiply by $-1$
+& Green's theorem is stated for the positively oriented boundary. Practice 4: clockwise circulation is $-8\pi$. [8] \\
+\mistake{9}{Normal direction from the order of the cross product}
+Using $\mathbf{r}_v\times\mathbf{r}_u$ (or $\mathbf{r}_\theta\times\mathbf{r}_\phi$ on a sphere) for an outward flux
+& Check the normal at one point. On a sphere $\mathbf{r}_\phi\times\mathbf{r}_\theta$ is outward; on a graph $\mathbf{r}_x\times\mathbf{r}_y=\langle-g_x,-g_y,1\rangle$ is upward
+& $\mathbf{r}_v\times\mathbf{r}_u=-(\mathbf{r}_u\times\mathbf{r}_v)$, so the wrong order flips the sign of the flux. [10, 11] \\
+\mistake{10}{Wrong boundary direction in Stokes' theorem}
+Upward normal on $S$ but $C$ traversed clockwise (seen from above)
+& Right-hand rule: upward $\mathbf{n}$ $\Leftrightarrow$ $C$ counterclockwise seen from above
+& Stokes' theorem pairs $S$ with its positively oriented boundary; the opposite direction gives the negative. [12] \\
+\mistake{11}{Divergence theorem on an open surface}
+$\iint_S\mathbf{F}\cdot d\mathbf{S}=\iiint\operatorname{div}\mathbf{F}\,dV$ for the paraboloid $z=4-x^2-y^2$ alone
+& Close $S$ with the base $D$, then $\iint_S=\iiint_E\operatorname{div}\mathbf{F}\,dV-\iint_D\mathbf{F}\cdot d\mathbf{S}$ (outward on $D$)
+& The theorem needs the closed boundary of a solid. The cap flux can be $0$ (Practice 5) or not ($-\pi$ in 13.3). [13] \\
+\mistake{12}{Ignoring a singular point}
+``$\operatorname{div}\dfrac{\mathbf{r}}{\|\mathbf{r}\|^3}=0$, so the flux through the unit sphere is $0$''
+& The field is undefined at the origin; the flux is $4\pi$. Excise a small ball (or circle) around the singular point
+& Green, Stokes, and the divergence theorem require $C^1$ on an open set containing the whole region. [8.2, 13] \\
+\bottomrule
+\end{xltabular}}

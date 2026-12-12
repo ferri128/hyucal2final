@@ -1,0 +1,112 @@
+%% ======================================================================
+% Unit 6  §13.2  선적분
+%% ======================================================================
+\unit{§13.2}{선적분}{선적분 {\normalfont(§13.2)}}{Line Integrals}{§13.2\quad 선적분}
+
+\section{핵심 개념}
+
+\begin{defbox}{호의 길이에 대한 선적분 {\mdseries\color{navy!65}(Line Integrals with Respect to Arc Length)}}
+매끄러운 곡선 $C$를 다음과 같이 매개화하자.
+\[
+\mathbf{r}(t)=\langle x(t),y(t),z(t)\rangle,\qquad a\le t\le b.
+\]
+
+호의 길이 요소 $ds=\|\mathbf{r}'(t)\|\,dt$에는 속력(speed)이 들어간다. 따라서 다음과 같다.
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\int_C f\,ds&=\int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt \\
+  &=\int_a^b f(x(t),y(t),z(t))\sqrt{x'(t)^2+y'(t)^2+z'(t)^2}\,dt.
+\end{aligned}
+$
+\end{keyformula}
+
+조각별로 매끄러운(piecewise smooth) 곡선 $C=C_1\cup\cdots\cup C_n$에서는 각 조각의 선적분을 더한다.
+
+\end{defbox}
+\begin{defbox}{좌표에 대한 선적분 {\mdseries\color{navy!65}(Line Integrals with Respect to Coordinates)}}
+성분함수 $P,Q,R$에 곡선의 좌표를 대입한다. 예를 들어 $P(t)=P(\mathbf{r}(t))$로 줄여 쓰고 나머지 성분도 같은 방식으로 나타낸다.
+
+\begin{keyformula}
+$\displaystyle
+\int_C (P\,dx+Q\,dy+R\,dz)=\int_a^b [P(t)x'(t)+Q(t)y'(t)+R(t)z'(t)]\,dt.
+$
+\end{keyformula}
+
+$\mathbf{r}_0$에서 $\mathbf{r}_1$로 향하는 선분(line segment)은 다음과 같이 매개화한다.
+\[
+\mathbf{r}(t)=(1-t)\mathbf{r}_0+t\mathbf{r}_1,\qquad 0\le t\le1.
+\]
+
+\end{defbox}
+\concepthead{방향 {\mdseries\color{navy!65}(Orientation)}}
+곡선을 반대로 따라가도 호의 길이는 변하지 않는다. 좌표에 대한 선적분과 일은 부호가 바뀐다.
+\[
+\begin{aligned}
+\int_{-C} f\,ds&=\int_C f\,ds,\qquad \int_{-C} f\,dx=-\int_C f\,dx, \\
+\int_{-C}\mathbf{F}\cdot d\mathbf{r}&=-\int_C\mathbf{F}\cdot d\mathbf{r}.
+\end{aligned}
+\]
+
+\begin{defbox}{벡터장이 한 일 {\mdseries\color{navy!65}(Work Done by a Vector Field)}}
+$\mathbf{F}=\langle P,Q,R\rangle$이고 $\mathbf{T}$가 진행 방향의 단위접선벡터(unit tangent vector)이면 벡터장이 한 일(work)은 다음과 같다.
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\int_C \mathbf{F}\cdot d\mathbf{r} &= \int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt \\
+  &= \int_C \mathbf{F}\cdot\mathbf{T}\,ds = \int_C(P\,dx+Q\,dy+R\,dz)
+\end{aligned}
+$
+\end{keyformula}
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-line-integral}
+\end{adjustbox}
+\caption{(a) 속도 $\mathbf{r}'(t)$는 $C$에 접하고 진행 방향을 가리킨다. $\mathbf{T}=\mathbf{r}'/\|\mathbf{r}'\|$이다. (b) $d\mathbf{r}=\mathbf{r}'(t)\,dt$는 방향을 가진 작은 변위이고 $ds=\|d\mathbf{r}\|$는 그 길이이다. 일은 접선 성분 $\mathbf{F}\cdot\mathbf{T}\,ds=\mathbf{F}\cdot d\mathbf{r}$를 더한 것이다.}
+\label{fig:ko:fig-line-integral}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{호의 길이에 대한 선적분}
+$C$가 단위원 $x^2 + y^2 = 1$의 윗반원($y \ge 0$)일 때, $\int_C (2 + x^2 y) \, ds$를 계산하시오.
+
+\end{example}
+\solution
+
+$C$를 $x = \cos t, \; y = \sin t \; (0 \le t \le \pi)$로 매개화하면, $ds = \sqrt{(-\sin t)^2 + (\cos t)^2} \, dt = dt$이다.
+\[
+\begin{aligned}
+\int_C (2 + x^2 y) \, ds &= \int_0^\pi (2 + \cos^2 t \sin t) \, dt \\
+  &= \left[ 2t - \frac{\cos^3 t}{3} \right]_0^\pi = \boxed{2\pi + \frac{2}{3}}
+\end{aligned}
+\]
+
+\begin{example}{공간곡선을 따라 벡터장이 한 일}
+$\mathbf{F}(x, y, z) = xy\mathbf{i} + yz\mathbf{j} + zx\mathbf{k}$이고 곡선 $C$가 $\mathbf{r}(t) = t\mathbf{i} + t^2\mathbf{j} + t^3\mathbf{k} \; (0 \le t \le 1)$일 때, $\int_C \mathbf{F} \cdot d\mathbf{r}$를 계산하시오.
+
+\end{example}
+\solution
+
+$\mathbf{r}'(t) = \mathbf{i} + 2t\mathbf{j} + 3t^2\mathbf{k}$이고, $\mathbf{F}(\mathbf{r}(t)) = t^3\mathbf{i} + t^5\mathbf{j} + t^4\mathbf{k}$이다.
+\[
+\begin{aligned}
+\int_C \mathbf{F} \cdot d\mathbf{r} &= \int_0^1 \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t) \, dt \\
+  &= \int_0^1 (t^3 + 2t^6 + 3t^6) \, dt \\
+  &= \int_0^1 (t^3 + 5t^6) \, dt \\
+  &= \left[ \frac{t^4}{4} + \frac{5t^7}{7} \right]_0^1 = \boxed{\frac{27}{28}}
+\end{aligned}
+\]
+
+\section[더 생각해 보기 — 같은 원을 거꾸로 돌면?]{더 생각해 보기}
+\begin{thinkbox}{같은 원을 거꾸로 돌면?}
+
+단위원을 반시계로 한 바퀴 돌 때 $\mathbf{r}(t)=(\cos t,\sin t)$이고 $\mathbf{F}=(-y,x)$이면 $\mathbf{F}(\mathbf{r}(t))=\mathbf{r}'(t)$이다. 따라서 길이와 일은 모두 $2\pi$다. 시계 방향으로 돌면 속력은 그대로이고 접선이 뒤집혀 길이는 $2\pi$, 일은 $-2\pi$다.
+
+\end{thinkbox}

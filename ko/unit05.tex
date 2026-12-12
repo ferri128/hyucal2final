@@ -1,0 +1,81 @@
+%% ======================================================================
+% Unit 5  §13.1  벡터장
+%% ======================================================================
+\unit{§13.1}{벡터장}{벡터장 {\normalfont(§13.1)}}{Vector Fields}{§13.1\quad 벡터장}
+
+\section{핵심 개념}
+
+\begin{defbox}{벡터장 {\mdseries\color{navy!65}(Vector Field)}}
+벡터장은 정의역의 각 점에 하나의 벡터를 대응시키는 함수이다. 평면에서는 각 점 $(x,y)\in D\subseteq\mathbb{R}^2$에 2차원 벡터를 대응시킨다.
+\[
+\mathbf{F}(x,y)=P(x,y)\mathbf{i}+Q(x,y)\mathbf{j}.
+\]
+
+공간에서는 각 점 $(x,y,z)\in E\subseteq\mathbb{R}^3$에 3차원 벡터를 대응시킨다.
+\[
+\mathbf{F}(x,y,z)=P\mathbf{i}+Q\mathbf{j}+R\mathbf{k}.
+\]
+
+벡터장이 연속일 필요충분조건은 각 성분함수가 모두 연속인 것이다.
+
+\end{defbox}
+\begin{defbox}{기울기 벡터장 {\mdseries\color{navy!65}(Gradient Vector Field)}}
+미분 가능한 스칼라 함수(scalar function) $f$의 기울기(gradient)는 벡터장을 이룬다. 3차원에서는 다음과 같다.
+
+\begin{keyformula}
+$\displaystyle
+\nabla f(x, y, z) = f_x \mathbf{i} + f_y \mathbf{j} + f_z \mathbf{k}
+$
+\end{keyformula}
+
+\end{defbox}
+\begin{defbox}{보존적 벡터장 {\mdseries\color{navy!65}(Conservative Vector Field)}}
+벡터장 $\mathbf{F}$에 대해 $\mathbf{F}=\nabla f$를 만족하는 스칼라 함수 $f$가 있으면 이 장을 보존적 벡터장이라 한다. 이때 스칼라 함수를 퍼텐셜 함수(potential function)라고 한다.
+
+예를 들어 다음 중력장은 $\mathbf{x}\ne\mathbf{0}$에서 보존적이다. 오른쪽 함수가 이 장의 퍼텐셜 함수이다.
+\[
+\mathbf{F}(\mathbf{x})=-\frac{mMG}{\|\mathbf{x}\|^3}\mathbf{x},\qquad f(x,y,z)=\frac{mMG}{\sqrt{x^2+y^2+z^2}}.
+\]
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-fields-rot-rad}
+\end{adjustbox}
+\caption{기본적인 두 평면 벡터장. (a) 회전하는 장 $\mathbf{F}=(-y,x)$는 원점을 중심으로 하는 원에 접한다. (b) 방사형 장 $\mathbf{G}=(x,y)$는 원점에서 곧장 멀어지는 방향이다. 화살표는 같은 비율로 축소하여 그렸다.}
+\label{fig:ko:fig-fields-rot-rad}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{figure}[tbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-gradient-contours}
+\end{adjustbox}
+\caption{등위곡선 $f(x,y)=x^2y-y^3=c$ ($c=0,\pm\tfrac12,\pm1,\pm2$)와 기울기 벡터($\tfrac14$로 축소). 각 기울기 벡터는 시작점을 지나는 등위곡선에 수직이다. $(1,1)$에서 $\nabla f=\langle2,-2\rangle$이고 접선 방향은 $\langle1,1\rangle$이다.}
+\label{fig:ko:fig-gradient-contours}
+\end{figure}
+
+\begin{example}{기울기 벡터장 구하기}
+스칼라 함수 $f(x, y) = x^2y - y^3$의 기울기 벡터장 $\nabla f$를 구하시오.
+
+\end{example}
+\solution
+\[
+\begin{aligned}
+\nabla f(x, y) &= \frac{\partial f}{\partial x}\mathbf{i} + \frac{\partial f}{\partial y}\mathbf{j} \\
+  &= \boxed{2xy\mathbf{i} + (x^2 - 3y^2)\mathbf{j}}
+\end{aligned}
+\]
+
+기울기가 0이 아닌 곳에서 기울기 벡터는 등위곡선(level curve)에 수직이다. 이웃한 등위곡선 사이의 함수값 차이가 작고 일정하면 곡선이 조밀한 곳일수록 일반적으로 기울기 벡터의 크기가 크다.
+
+\section[더 생각해 보기 — 기울기는 왜 등위곡선에 수직일까?]{더 생각해 보기}
+\begin{thinkbox}{기울기는 왜 등위곡선에 수직일까?}
+
+등위곡선 위에서는 $f(\mathbf{r}(t))$가 일정하다. 연쇄법칙으로 $\nabla f\cdot\mathbf{r}'(t)=0$이다. 예제 1의 $(1,1)$에서 기울기는 $\langle 2,-2\rangle$이므로 접선 방향으로 $\langle 1,1\rangle$을 택할 수 있다. 기울기가 0이면 이 식만으로 접선 방향을 정할 수 없다.
+
+\end{thinkbox}

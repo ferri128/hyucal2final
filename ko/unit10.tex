@@ -1,0 +1,120 @@
+%% ======================================================================
+% Unit 10  §13.6  매개곡면과 넓이
+%% ======================================================================
+\unit{§13.6}{매개곡면과 넓이}{매개곡면과 넓이 {\normalfont(§13.6)}}{Parametric Surfaces and Their Areas}{§13.6\quad 매개곡면과 넓이}
+
+\section{핵심 개념}
+
+\begin{defbox}{매개곡면 {\mdseries\color{navy!65}(Parametric Surface)}}
+매개곡면 $S$는 영역 $D\subseteq\mathbb{R}^2$에서 정의된 다음 벡터함수가 그리는 곡면이다.
+\[
+\mathbf{r}(u,v)=x(u,v)\mathbf{i}+y(u,v)\mathbf{j}+z(u,v)\mathbf{k}.
+\]
+
+\end{defbox}
+\concepthead{주요 곡면의 매개화 {\mdseries\color{navy!65}(Common Parametrizations)}}
+\textbf{평면(plane)}\enspace 평면 위의 점 $\mathbf{r}_0$와 서로 평행하지 않은 두 방향벡터 $\mathbf{a},\mathbf{b}$를 사용한다.
+\[
+\mathbf{r}(u,v)=\mathbf{r}_0+u\mathbf{a}+v\mathbf{b}.
+\]
+
+\textbf{구면(sphere)}\enspace $x^2+y^2+z^2=a^2$에서 $0\le\phi\le\pi$, $0\le\theta\le2\pi$로 둔다.
+\[
+\mathbf{r}(\phi,\theta)=\langle a\sin\phi\cos\theta,a\sin\phi\sin\theta,a\cos\phi\rangle.
+\]
+
+\textbf{원기둥(cylinder)}\enspace $x^2+y^2=a^2$에서 $0\le\theta\le2\pi$로 두고 높이를 변화시킨다.
+\[
+\mathbf{r}(\theta,z)=\langle a\cos\theta,a\sin\theta,z\rangle.
+\]
+
+\textbf{그래프(graph)}\enspace $z=f(x,y)$에서는 밑면의 좌표를 매개변수로 쓴다.
+\[
+\mathbf{r}(x,y)=\langle x,y,f(x,y)\rangle.
+\]
+
+\textbf{회전면(surface of revolution)}\enspace $y=f(x)$를 $x$축 둘레로 $0\le\theta\le2\pi$만큼 회전시킨다.
+\[
+\mathbf{r}(x,\theta)=\langle x,f(x)\cos\theta,f(x)\sin\theta\rangle.
+\]
+
+\begin{defbox}{접평면 {\mdseries\color{navy!65}(Tangent Plane)}}
+$C^1$ 매개화에서 $\mathbf{r}_u$와 $\mathbf{r}_v$는 격자곡선의 접선벡터이다. $\mathbf{r}_u\times\mathbf{r}_v\ne\mathbf{0}$이면 그 점에서 곡면 조각은 매끄럽고 외적(cross product)은 접평면의 법선벡터이다.
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-param-surface}
+\end{adjustbox}
+\caption{매개화는 $D$의 작은 직사각형 $du\times dv$를 곡면의 작은 조각으로 보낸다. 접선벡터 $\mathbf{r}_u\,du$와 $\mathbf{r}_v\,dv$가 만드는 평행사변형의 넓이는 $\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$이고 $\mathbf{r}_u\times\mathbf{r}_v$는 곡면의 법선이다(오른손 법칙: $\mathbf{r}_u$ 다음 $\mathbf{r}_v$).}
+\label{fig:ko:fig-param-surface}
+\end{figure}
+
+\begin{defbox}{곡면의 넓이 {\mdseries\color{navy!65}(Surface Area)}}
+넓이가 0인 부분을 제외하고 곡면을 한 번씩 덮는 매개화에서는 다음이 성립한다.
+
+\begin{keyformula}
+$\displaystyle
+A(S)=\iint_D\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA.
+$
+\end{keyformula}
+
+그래프 $z=f(x,y)$에 적용하면 다음과 같다.
+
+\begin{keyformula}
+$\displaystyle
+A(S)=\iint_D\sqrt{1+\left(\frac{\partial z}{\partial x}\right)^2+\left(\frac{\partial z}{\partial y}\right)^2}\,dA.
+$
+\end{keyformula}
+
+\end{defbox}
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{매개곡면의 접평면}
+매개방정식 $x = u^2, \; y = v^2, \; z = u + 2v$로 주어진 곡면 위의 점 $(1, 1, 3)$에서의 접평면의 방정식을 구하시오.
+
+\end{example}
+\solution
+
+두 접선벡터가 $\mathbf{r}_u=2u\mathbf{i}+\mathbf{k},\ \mathbf{r}_v=2v\mathbf{j}+2\mathbf{k}$이므로 다음을 얻는다.
+\[
+\begin{aligned}
+\mathbf{r}_u \times \mathbf{r}_v &= \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2u & 0 & 1 \\ 0 & 2v & 2 \end{vmatrix} \\
+  &= -2v\mathbf{i} - 4u\mathbf{j} + 4uv\mathbf{k}
+\end{aligned}
+\]
+
+점 $(1, 1, 3)$에 대응하는 매개변수는 $u = 1, \; v = 1$이므로 법선벡터는 $\langle -2, -4, 4 \rangle$이다.
+
+따라서 접평면의 방정식은 다음과 같다.
+\[
+\begin{aligned}
+-2(x-1)-4(y-1)+4(z-3)&=0, \\
+&\boxed{x+2y-2z+3=0}.
+\end{aligned}
+\]
+
+\begin{example}{포물면의 넓이}
+평면 $z = 9$ 아래에 있는 포물면 $z = x^2 + y^2$ 부분의 넓이를 구하시오.
+
+\end{example}
+\solution
+
+사영 영역 $D$는 원판 $x^2 + y^2 \le 9$이고, $z_x = 2x, \; z_y = 2y$이다.
+\[
+\begin{aligned}
+A &= \iint_D \sqrt{1 + (2x)^2 + (2y)^2} \, dA \\
+  &= \int_0^{2\pi} \int_0^3 \sqrt{1 + 4r^2} \, r \, dr \, d\theta \\
+  &= 2\pi \left[ \frac{1}{8} \cdot \frac{2}{3} (1 + 4r^2)^{3/2} \right]_0^3 \\
+  &= \boxed{\frac{\pi}{6} (37\sqrt{37} - 1)}
+\end{aligned}
+\]
+
+\section[더 생각해 보기 — 외적이 0이면 곡면이 뾰족할까?]{더 생각해 보기}
+\begin{thinkbox}{외적이 0이면 곡면이 뾰족할까?}
+
+구면의 극점에서는 $\mathbf{r}_\theta=\mathbf{0}$이지만 구면은 매끄럽다. 북극 근처에서는 $z=\sqrt{a^2-x^2-y^2}$로 바꿔 접평면 $z=a$를 얻는다. 면적을 구할 때는 경계 등 넓이가 0인 부분을 제외하고 곡면을 한 번씩 덮도록 범위를 정한다.
+
+\end{thinkbox}

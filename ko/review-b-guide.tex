@@ -1,0 +1,103 @@
+%% ======================================================================
+%% B. 정리 선택 가이드  (Korean)
+%% ======================================================================
+\letteredunit{B}{시험 대비 \quad|\quad B}{정리 선택 가이드}{정리 선택 가이드}{정리 선택 가이드}
+
+문제를 다음 순서로 읽는다. \textbf{(1)} 적분 대상이 곡선인가, 곡면인가, 입체인가? \textbf{(2)} 피적분 대상이 스칼라($ds$, $dS$, $dV$)인가, 벡터장($d\mathbf{r}$, $d\mathbf{S}$)인가? \textbf{(3)} 곡선이나 곡면이 닫혀 있는가? \textbf{(4)} 벡터장이 보존장인가, 또는 어떤 장의 회전인가? \textbf{(5)} 영역 안에 특이점이 있는가? \textbf{(6)} 어떤 방향이 주어졌는가? 아래 두 흐름도는 이 질문을 따라간다. 왼쪽은 질문 상자이고, 오른쪽의 답 상자에 도착하면 풀이 방법이 정해진다.
+
+\tikzset{
+  q/.style={draw=amber, fill=softamber, line width=0.8pt, rounded corners=3pt, text width=5.0cm,
+    align=center, inner sep=5pt, font=\small\sffamily},
+  a/.style={draw=exteal, fill=softteal, line width=0.8pt, rounded corners=1pt, text width=8.1cm,
+    align=left, inner sep=5pt, font=\small},
+  s/.style={draw=navy, fill=navy, text=white, rounded corners=8pt, text width=5.0cm, align=center,
+    inner sep=5pt, font=\small\sffamily\bfseries},
+  e/.style={-{Stealth[length=2.4mm]}, line width=0.8pt, navy!80},
+  l/.style={font=\scriptsize\sffamily\bfseries, text=navy, inner sep=1.5pt, above},
+  lv/.style={font=\scriptsize\sffamily\bfseries, text=navy, inner sep=1.5pt, right=1pt},
+}
+
+\subsection*{흐름도 1 \quad 곡선 $C$ 위의 적분}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{B.1}흐름도 1: 곡선 위의 적분}
+
+\begin{adjustbox}{max width=\linewidth, center}
+\begin{tikzpicture}[y=1.07cm]
+  \node[s] (s) at (0,0) {곡선 $C$ 위의 선적분};
+  \node[q] (q1) at (0,-1.9) {스칼라 $\int_C f\,ds$인가, \\ 벡터 $\int_C\mathbf{F}\cdot d\mathbf{r}$인가?};
+  \node[a, anchor=west] (a1) at (3.95,-1.9) {매개화: $\displaystyle\int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt$. \\ 방향과 무관하다.};
+  \node[q] (q2) at (0,-3.8) {$\mathbf{F}$가 보존장인가? \\ (단순연결 영역에서 \\ $P_y=Q_x$ 또는 $\operatorname{curl}\mathbf{F}=\mathbf{0}$)};
+  \node[a, anchor=west] (a2) at (3.95,-3.8) {$\nabla f=\mathbf{F}$인 $f$를 구한다. \ $\int_C\mathbf{F}\cdot d\mathbf{r}=f(B)-f(A)$. \\ 닫힌 $C$이면 적분은 $0$이다. \hfill[7단원]};
+  \node[q] (q3) at (0,-5.7) {$C$가 닫힌 곡선인가?};
+  \node[a, anchor=west] (a3) at (3.95,-5.7) {$A$에서 $B$로 매개화: $\displaystyle\int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt$ \\ (또는 선분을 붙여 닫은 뒤 그 부분을 뺀다). \hfill[6단원]};
+  \node[q] (q4) at (0,-7.6) {$C$가 평면 위에 있는가, \\ 공간에 있는가?};
+  \node[a, anchor=west] (a4) at (3.95,-7.6) {\textbf{스토크스}: $\partial S=C$인 아무 곡면 $S$에서 $\oint_C\mathbf{F}\cdot d\mathbf{r}=\iint_S\operatorname{curl}\mathbf{F}\cdot d\mathbf{S}$. $S$의 방향은 오른손 법칙으로 정한다. \hfill[12단원]};
+  \node[q] (q5) at (0,-9.5) {$C$ 안쪽에 $\mathbf{F}$의 \\ 특이점이 있는가?};
+  \node[a, anchor=west] (a5) at (3.95,-9.5) {특이점을 감싸는 작은 원 $C'$를 도려낸다. 사이 영역에서 $Q_x=P_y$이면 $\oint_C\mathbf{F}\cdot d\mathbf{r}=\oint_{C'}\mathbf{F}\cdot d\mathbf{r}$ (둘 다 반시계). \hfill[예제 8.2]};
+  \node[a, anchor=north west, text width=14.45cm] (a6) at (-2.85,-10.75) {\textbf{그린}: 반시계 방향 $C$에서 $\displaystyle\oint_C P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA$. \ 시계 방향이면 $-1$을 곱한다. \hfill[8단원]};
+  \draw[e] (s) -- (q1);
+  \draw[e] (q1) -- node[l] {$f\,ds$} (a1);
+  \draw[e] (q1) -- node[lv] {$\mathbf{F}\cdot d\mathbf{r}$} (q2);
+  \draw[e] (q2) -- node[l] {예} (a2);
+  \draw[e] (q2) -- node[lv] {아니오 / 모름} (q3);
+  \draw[e] (q3) -- node[l] {아니오} (a3);
+  \draw[e] (q3) -- node[lv] {예} (q4);
+  \draw[e] (q4) -- node[l] {공간} (a4);
+  \draw[e] (q4) -- node[lv] {평면} (q5);
+  \draw[e] (q5) -- node[l] {예} (a5);
+  \draw[e] (q5.south) -- node[lv] {아니오} (q5.south |- a6.north);
+\end{tikzpicture}
+\end{adjustbox}
+
+\begin{notebox}
+\textbf{특이점}\enspace 그린 정리, 스토크스 정리, 발산 정리를 쓰기 전에 $\mathbf{F}$가 영역(또는 곡면) 전체를 포함하는 열린 집합에서 $C^1$인지 확인한다. 대표적인 예는 원점에서의 $\dfrac{(-y,x)}{x^2+y^2}$(순환 $2\pi$, 예제 8.2)와 원점에서의 $\dfrac{\mathbf{r}}{\|\mathbf{r}\|^3}$(유량 $4\pi$, 13단원)이다.
+\end{notebox}
+
+\subsection*{흐름도 2 \quad 곡면 $S$ 또는 입체 $E$ 위의 적분}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{B.2}흐름도 2: 곡면 또는 입체 위의 적분}
+
+\begin{adjustbox}{max width=\linewidth, center}
+\begin{tikzpicture}
+  \node[s] (s) at (0,0) {곡면 $S$인가, 입체 $E$인가?};
+  \node[a, anchor=west] (r0) at (3.95,0) {삼중적분 $\iiint_E$. 축 대칭이나 $x^2+y^2$: 원기둥좌표, 구·원뿔·$x^2+y^2+z^2$: 구면좌표. \hfill[2--4단원]};
+  \node[q] (q1) at (0,-1.9) {피적분 대상이 스칼라 \\ $f\,dS$인가?};
+  \node[a, anchor=west] (r1) at (3.95,-1.9) {$\displaystyle\iint_S f\,dS=\iint_D f(\mathbf{r}(u,v))\,\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA$. \\ 방향과 무관하다. \hfill[10, 11단원]};
+  \node[q] (q2) at (0,-3.8) {회전의 유량 \\ $(\nabla\times\mathbf{F})\cdot d\mathbf{S}$인가?};
+  \node[a, anchor=west] (r2) at (3.95,-3.8) {\textbf{스토크스}: $\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$를 계산하거나, 유향 경계가 같은 더 간단한 곡면으로 바꾼다. \hfill[12단원]};
+  \node[q] (q3) at (0,-5.7) {유량 $\iint_S\mathbf{F}\cdot d\mathbf{S}$: \\ $S$가 닫힌 곡면인가?};
+  \node[q, text width=8.1cm, anchor=west] (r3) at (3.95,-5.7) {$E$ 내부에 $\mathbf{F}$의 특이점이 있는가?};
+  \node[a, anchor=west] (r3a) at (3.95,-7.15) {\textbf{발산 정리}: 바깥 법선으로 $\iint_S\mathbf{F}\cdot d\mathbf{S}=\iiint_E\operatorname{div}\mathbf{F}\,dV$. \hfill[13단원]};
+  \node[a, anchor=west] (r3b) at (3.95,-8.65) {특이점 주위의 작은 구를 도려낸다. 남은 입체에 대한 안쪽 경계의 바깥 법선은 그 점을 향한다. \hfill[13.3]};
+  \node[q] (q4) at (0,-10.3) {$\operatorname{div}\mathbf{F}$가 $\mathbf{F}$보다 \\ 훨씬 간단한가?};
+  \node[a, anchor=west] (r4) at (3.95,-10.3) {뚜껑 $D$를 붙여 닫는다: \ $\iint_S=\iiint_E\operatorname{div}\mathbf{F}\,dV-\iint_D$ \\ ($D$에서는 바깥 법선). \hfill[13.3, 자가 점검 5]};
+  \node[a, anchor=north west, text width=14.45cm] (r5) at (-2.85,-11.55) {직접 계산: $\displaystyle\iint_D\mathbf{F}(\mathbf{r}(u,v))\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,dA$. $\mathbf{r}_u\times\mathbf{r}_v$가 요구된 방향인지 확인한다(위쪽 그래프: $-Pg_x-Qg_y+R$). \hfill[11단원]};
+  \draw[e] (s) -- node[l] {입체} (r0);
+  \draw[e] (s) -- node[lv] {곡면} (q1);
+  \draw[e] (q1) -- node[l] {예} (r1);
+  \draw[e] (q1) -- node[lv] {아니오} (q2);
+  \draw[e] (q2) -- node[l] {예} (r2);
+  \draw[e] (q2) -- node[lv] {아니오, $\mathbf{F}\cdot d\mathbf{S}$} (q3);
+  \draw[e] (q3) -- node[l] {예} (r3);
+  \draw[e] ([xshift=-2.2cm]r3.south) -- node[lv] {아니오} ([xshift=-2.2cm]r3a.north);
+  \draw[e] (r3.east) -- ++(0.35,0) |- node[lv, pos=0.25] {예} (r3b.east);
+  \draw[e] (q3) -- node[lv] {아니오(열린 곡면)} (q4);
+  \draw[e] (q4) -- node[l] {예} (r4);
+  \draw[e] (q4.south) -- node[lv] {아니오} (q4.south |- r5.north);
+\end{tikzpicture}
+\end{adjustbox}
+
+\subsection*{방향 점검표}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{B.3}방향 점검표}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.27\linewidth}>{\RaggedRight\arraybackslash}X}
+\rowcolor{navy}\thead{상황} & \thead{필요한 방향과 확인 방법} \\
+\rowcolor{softblue}$A$에서 $B$로 가는 선적분 & 매개변수가 $A$에서 $B$로 증가해야 한다. 방향을 뒤집으면 $\int\mathbf{F}\cdot d\mathbf{r}$의 부호는 바뀌고 $\int f\,ds$는 그대로이다. \\
+그린 정리 & 영역이 왼쪽: 바깥 경계는 반시계, 안쪽 경계는 시계 방향. \\
+\rowcolor{softblue}스토크스 정리 & 머리를 $\mathbf{n}$ 방향으로 두고 $S$가 왼쪽에 오도록 $C$를 걷는다. 위쪽 $\mathbf{n}$ $\Leftrightarrow$ 위에서 볼 때 반시계 방향 $C$. \\
+발산 정리 & $\partial E$의 모든 조각에서 바깥 법선(입체 아래쪽 밑판에서는 $-\mathbf{k}$). \\
+\rowcolor{softblue}$\mathbf{r}_u\times\mathbf{r}_v$로 구한 유량 & 계산하기 쉬운 한 점에서 확인한다. 반대 방향이면 유량에 $-1$을 곱한다. \\
+그래프 $z=g(x,y)$ & 위쪽: $\langle-g_x,-g_y,1\rangle\,dA$, 아래쪽: 그 반대. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+

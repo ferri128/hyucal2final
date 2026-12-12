@@ -1,0 +1,28 @@
+% Spherical volume element with edges d rho, rho d phi, rho sin(phi) d theta
+\begin{tikzpicture}[x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=1.7, font=\small]
+  \draw[axis] (0,0,0) -- (2.0,0,0) node[below left=-2pt] {$x$};
+  \draw[axis] (0,0,0) -- (0,3.0,0) node[right] {$y$};
+  \draw[axis] (0,0,0) -- (0,0,3.0) node[above] {$z$};
+  \draw[black!25] (0,0,0) -- ({2.0*sin(34)*cos(18)},{2.0*sin(34)*sin(18)},{2.0*cos(34)});
+  \draw[black!25] (0,0,0) -- ({2.0*sin(34)*cos(58)},{2.0*sin(34)*sin(58)},{2.0*cos(34)});
+  \draw[black!25] (0,0,0) -- ({2.0*sin(58)*cos(18)},{2.0*sin(58)*sin(18)},{2.0*cos(58)});
+  \draw[black!25] (0,0,0) -- ({2.0*sin(58)*cos(58)},{2.0*sin(58)*sin(58)},{2.0*cos(58)});
+  \draw[black!35, dashed] plot[domain=-25:100, samples=40] ({2.0*sin(58)*cos(\x)},{2.0*sin(58)*sin(\x)},{2.0*cos(58)});
+  \filldraw[fill=keyblue!20, draw=keyblue, line width=0.7pt] plot[domain=18:58, samples=16] ({2.9*sin(34)*cos(\x)},{2.9*sin(34)*sin(\x)},{2.9*cos(34)}) -- plot[domain=34:58, samples=16] ({2.9*sin(\x)*cos(58)},{2.9*sin(\x)*sin(58)},{2.9*cos(\x)}) -- plot[domain=58:18, samples=16] ({2.9*sin(58)*cos(\x)},{2.9*sin(58)*sin(\x)},{2.9*cos(58)}) -- plot[domain=58:34, samples=16] ({2.9*sin(\x)*cos(18)},{2.9*sin(\x)*sin(18)},{2.9*cos(\x)}) -- cycle;
+  \fill[keyblue!10, opacity=0.8] plot[domain=18:58, samples=16] ({2.0*sin(34)*cos(\x)},{2.0*sin(34)*sin(\x)},{2.0*cos(34)}) -- plot[domain=58:18, samples=16] ({2.9*sin(34)*cos(\x)},{2.9*sin(34)*sin(\x)},{2.9*cos(34)}) -- cycle;
+  \draw[keyblue, line width=0.7pt] plot[domain=18:58, samples=16] ({2.0*sin(34)*cos(\x)},{2.0*sin(34)*sin(\x)},{2.0*cos(34)});
+  \draw[keyblue, line width=0.7pt] plot[domain=34:58, samples=16] ({2.0*sin(\x)*cos(18)},{2.0*sin(\x)*sin(18)},{2.0*cos(\x)});
+  \draw[keyblue!60, line width=0.6pt, dashed] plot[domain=18:58, samples=16] ({2.0*sin(58)*cos(\x)},{2.0*sin(58)*sin(\x)},{2.0*cos(58)});
+  \draw[keyblue!60, line width=0.6pt, dashed] plot[domain=34:58, samples=16] ({2.0*sin(\x)*cos(58)},{2.0*sin(\x)*sin(58)},{2.0*cos(\x)});
+  \draw[keyblue, line width=0.7pt] ({2.0*sin(34)*cos(18)},{2.0*sin(34)*sin(18)},{2.0*cos(34)}) -- ({2.9*sin(34)*cos(18)},{2.9*sin(34)*sin(18)},{2.9*cos(34)});
+  \draw[keyblue, line width=0.7pt] ({2.0*sin(34)*cos(58)},{2.0*sin(34)*sin(58)},{2.0*cos(34)}) -- ({2.9*sin(34)*cos(58)},{2.9*sin(34)*sin(58)},{2.9*cos(34)});
+  \draw[keyblue, line width=0.7pt] ({2.0*sin(58)*cos(18)},{2.0*sin(58)*sin(18)},{2.0*cos(58)}) -- ({2.9*sin(58)*cos(18)},{2.9*sin(58)*sin(18)},{2.9*cos(58)});
+  \draw[keyblue!60, line width=0.6pt, dashed] ({2.0*sin(58)*cos(58)},{2.0*sin(58)*sin(58)},{2.0*cos(58)}) -- ({2.9*sin(58)*cos(58)},{2.9*sin(58)*sin(58)},{2.9*cos(58)});
+  \node[font=\footnotesize, above right=0pt] at ({2.45*sin(34)*cos(58)},{2.45*sin(34)*sin(58)},{2.45*cos(34)}) {$d\rho$};
+  \node[font=\footnotesize, right=2pt] at ({2.9*sin(46)*cos(58)},{2.9*sin(46)*sin(58)},{2.9*cos(46)}) {$\rho\,d\phi$};
+  \node[font=\footnotesize, below right=0pt] at ({2.9*sin(58)*cos(48)},{2.9*sin(58)*sin(48)},{2.9*cos(58)}) {$\rho\sin\phi\,d\theta$};
+  \draw[deeppurple, line width=0.7pt] plot[domain=34:58, samples=10] ({1.1*sin(\x)*cos(18)},{1.1*sin(\x)*sin(18)},{1.1*cos(\x)});
+  \node[deeppurple, font=\footnotesize, left=1pt] at ({1.1*sin(46)*cos(18)},{1.1*sin(46)*sin(18)},{1.1*cos(46)}) {$d\phi$};
+  \draw[black!60] plot[domain=18:58, samples=10] ({0.55*cos(\x)},{0.55*sin(\x)},0);
+  \node[font=\footnotesize] at ({0.82*cos(38)},{0.82*sin(38)},0) {$d\theta$};
+\end{tikzpicture}

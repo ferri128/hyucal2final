@@ -1,0 +1,25 @@
+% Rotating field (-y, x) and radial field (x, y)
+\begin{tikzpicture}[scale=0.95, font=\small]
+\begin{scope}
+  \draw[black!25, dashed] (0,0) circle (1);
+  \draw[axis] (-2.4,0) -- (2.5,0) node[right] {$x$};
+  \draw[axis] (0,-2.4) -- (0,2.5) node[above] {$y$};
+  \foreach \x in {-2,-1.5,...,2} \foreach \y in {-2,-1.5,...,2} {
+    \pgfmathsetmacro{\n}{sqrt(\x*\x+\y*\y)}
+    \ifdim \n pt > 0.1pt
+      \draw[thinvec, keyblue] (\x,\y) -- ++({-0.17*\y},{0.17*\x});
+    \fi}
+  \node[font=\sffamily\small] at (0,-2.9) {(a) $\mathbf{F}=(-y,x)$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+  \draw[black!25, dashed] (0,0) circle (1);
+  \draw[axis] (-2.4,0) -- (2.5,0) node[right] {$x$};
+  \draw[axis] (0,-2.4) -- (0,2.5) node[above] {$y$};
+  \foreach \x in {-2,-1.5,...,2} \foreach \y in {-2,-1.5,...,2} {
+    \pgfmathsetmacro{\n}{sqrt(\x*\x+\y*\y)}
+    \ifdim \n pt > 0.1pt
+      \draw[thinvec, exteal] (\x,\y) -- ++({0.17*\x},{0.17*\y});
+    \fi}
+  \node[font=\sffamily\small] at (0,-2.9) {(b) $\mathbf{G}=(x,y)$};
+\end{scope}
+\end{tikzpicture}

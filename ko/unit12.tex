@@ -1,0 +1,94 @@
+%% ======================================================================
+% Unit 12  §13.8  스토크스 정리
+%% ======================================================================
+\unit{§13.8}{스토크스 정리}{스토크스 정리 {\normalfont(§13.8)}}{Stokes' Theorem}{§13.8\quad 스토크스 정리}
+
+\section{핵심 개념}
+
+\begin{thmbox}{스토크스 정리 {\mdseries\color{navy!65}(Stokes' Theorem)}}
+\hyp $S$가 유향이고 조각별로 매끄러운 곡면이며 $C=\partial S$가 양의 방향을 갖는 경계곡선이라 하자. 벡터장 $\mathbf{F}$가 곡면을 포함하는 열린 집합에서 연속인 1계 편도함수를 가지면 다음이 성립한다.
+
+\conc
+\[
+\oint_C\mathbf{F}\cdot d\mathbf{r}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}.
+\]
+
+\textbf{오른손 법칙(right-hand rule)}\enspace 머리가 법선벡터 $\mathbf{n}$ 방향을 향하도록 경계곡선을 따라 걸을 때 곡면이 왼쪽에 놓이는 방향이 양의 방향이다.
+
+$xy$평면 위의 영역에서 $\mathbf{n}=\mathbf{k}$로 택하면 스토크스 정리는 그린 정리의 접선 형식과 일치한다.
+
+\end{thmbox}
+\begin{thmbox}{유향 경계가 같은 곡면 {\mdseries\color{navy!65}(Surfaces with the Same Oriented Boundary)}}
+\hyp 두 곡면 $S_1$과 $S_2$가 공통 경계곡선 $C$에 같은 방향을 유도하고 각각 정리의 가정을 만족하면 다음이 성립한다.
+
+\conc
+\[
+\begin{aligned}
+\iint_{S_1}(\nabla\times\mathbf{F})\cdot d\mathbf{S} &= \oint_C\mathbf{F}\cdot d\mathbf{r} \\
+  &= \iint_{S_2}(\nabla\times\mathbf{F})\cdot d\mathbf{S}
+\end{aligned}
+\]
+
+\end{thmbox}
+\begin{defbox}{순환 {\mdseries\color{navy!65}(Circulation)}}
+유체의 속도장 $\mathbf{v}$에 대해 닫힌 곡선을 따른 순환은 $\oint_C\mathbf{v}\cdot d\mathbf{r}$이다. 점 $P_0$에서 회전의 법선 성분 $(\nabla\times\mathbf{v})(P_0)\cdot\mathbf{n}(P_0)$은 접평면에서 작은 고리를 그 점으로 줄일 때 단위 넓이당 순환의 극한이다.
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-stokes}
+\end{adjustbox}
+\caption{(a) 오른손 법칙: 엄지를 $\mathbf{n}$ 방향으로 두면 나머지 손가락이 $C=\partial S$의 양의 방향으로 감긴다. 머리를 $\mathbf{n}$ 쪽으로 두고 그 방향으로 걸으면 곡면이 왼쪽에 있다. (b) 예제 12.2: 구면 조각과 $z=\sqrt3$의 원판은 유향 경계 $C$를 공유하므로 회전의 유량이 같다. $z=0$의 원판은 경계가 다르다.}
+\label{fig:ko:fig-stokes}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{선적분을 면적분으로 변환}
+$\mathbf{F}(x, y, z) = -y^2\mathbf{i} + x\mathbf{j} + z^2\mathbf{k}$이고 $C$가 평면 $y + z = 2$와 원기둥 $x^2 + y^2 = 1$의 교선(위에서 볼 때 반시계 방향)일 때, $\int_C \mathbf{F} \cdot d\mathbf{r}$를 구하시오.
+
+\end{example}
+\solution
+
+$\operatorname{curl} \mathbf{F} = (1 + 2y)\mathbf{k}$이다. $C$를 경계로 하는 평면 $z = 2 - y$ 위의 타원 영역 $S$를 위쪽 방향으로 택하면 사영 $D$는 단위 원판 $x^2 + y^2 \le 1$이다.
+
+위쪽 벡터 넓이 요소는 $d\mathbf{S}=\langle 0,1,1\rangle\,dA$이다. 회전이 수직 방향이므로 내적을 취하면 수직 성분만 남는다.
+\[
+\begin{aligned}
+\int_C \mathbf{F} \cdot d\mathbf{r} &= \iint_S \operatorname{curl} \mathbf{F} \cdot d\mathbf{S} \\
+  &= \iint_D (1 + 2y) \, dA \\
+  &= \int_0^{2\pi} \int_0^1 (1 + 2r\sin\theta) \, r \, dr \, d\theta \\
+  &= \int_0^{2\pi} \left( \frac{1}{2} + \frac{2}{3}\sin\theta \right) d\theta = \boxed{\pi}
+\end{aligned}
+\]
+
+\begin{example}{면적분을 선적분으로 변환}
+$\mathbf{F}(x, y, z) = xz\mathbf{i} + yz\mathbf{j} + xy\mathbf{k}$이고 $S$가 구 $x^2 + y^2 + z^2 = 4$ 중에서 원기둥 $x^2 + y^2 = 1$ 내부 및 $xy$평면 위에 있는 부분(위쪽 방향)일 때, $\iint_S \operatorname{curl} \mathbf{F} \cdot d\mathbf{S}$를 구하시오.
+
+\end{example}
+\solution
+
+경계곡선 $C$는 $x^2 + y^2 = 1, \; z = \sqrt{3}$인 원이다. 위에서 볼 때 반시계 방향이 되도록 $\mathbf{r}(t) = \cos t\mathbf{i} + \sin t\mathbf{j} + \sqrt{3}\mathbf{k} \; (0 \le t \le 2\pi)$로 매개화한다.
+
+매개함수를 미분하고 원 위에서 벡터장의 값을 구한다.
+\[
+\begin{aligned}
+\mathbf{r}'(t)&=-\sin t\,\mathbf{i}+\cos t\,\mathbf{j}, \\
+\mathbf{F}(\mathbf{r}(t))&=\sqrt{3}\cos t\,\mathbf{i}+\sqrt{3}\sin t\,\mathbf{j}+\cos t\sin t\,\mathbf{k}.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\iint_S \operatorname{curl} \mathbf{F} \cdot d\mathbf{S} &= \int_C \mathbf{F} \cdot d\mathbf{r} \\
+  &= \int_0^{2\pi} (-\sqrt{3}\cos t\sin t + \sqrt{3}\sin t\cos t) \, dt = \boxed{0}
+\end{aligned}
+\]
+
+\section[더 생각해 보기 — 구면을 원판으로 바꿔도 될까?]{더 생각해 보기}
+\begin{thinkbox}{구면을 원판으로 바꿔도 될까?}
+
+예제 2에서는 같은 경계와 방향을 갖는 $z=\sqrt{3}$의 원판을 쓸 수 있다. $\mathbf{F}$가 매끄럽고 $(\nabla\times\mathbf{F})_z=\partial_x(yz)-\partial_y(xz)=0$이므로 바로 답이 0이다. $z=0$의 원판은 경계의 높이가 달라 쓸 수 없다. 일반적인 $\mathbf{F}$ 자체의 유량은 경계가 같아도 달라질 수 있다.
+
+\end{thinkbox}

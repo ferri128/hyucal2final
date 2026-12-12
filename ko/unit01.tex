@@ -1,0 +1,140 @@
+%% ======================================================================
+% Unit 1  §12.3  극좌표에서의 이중적분
+%% ======================================================================
+\unit{§12.3}{극좌표에서의 이중적분}{극좌표에서의 이중적분 {\normalfont(§12.3)}}{Double Integrals in Polar Coordinates}{§12.3\quad 극좌표에서의 이중적분}
+
+\section{핵심 개념}
+
+\begin{defbox}{극좌표와 직교좌표 {\mdseries\color{navy!65}(Polar and Cartesian Coordinates)}}
+반지름이 $r\ge0$일 때 다음 변환 공식이 성립한다.
+\[
+\begin{aligned}
+x&=r\cos\theta,\qquad y=r\sin\theta, \\
+r^2&=x^2+y^2,\qquad \tan\theta=\frac{y}{x}\quad(x\ne0).
+\end{aligned}
+\]
+
+\end{defbox}
+\begin{defbox}{극직사각형 {\mdseries\color{navy!65}(Polar Rectangle)}}
+극직사각형은 반지름과 각도의 상한과 하한이 모두 상수인 영역이다. 이때 $0\le a\le b$이고 $0\le\beta-\alpha\le2\pi$이다.
+\[
+R=\{(r,\theta)\mid a\le r\le b,\ \alpha\le\theta\le\beta\}.
+\]
+
+넓이 요소(area element)는 $dA=r\,dr\,d\theta$이므로 다음 공식이 성립한다.
+
+\begin{keyformula}
+$\displaystyle
+\iint_R f(x, y) \, dA = \int_\alpha^\beta \int_a^b f(r\cos\theta, r\sin\theta) \, r \, dr \, d\theta
+$
+\end{keyformula}
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-polar-basics}
+\end{adjustbox}
+\caption{극좌표. (a) 점은 원점까지의 거리 $r$와 양의 $x$축에서 반시계 방향으로 잰 각 $\theta$로 정해진다. (b) 작은 극직사각형의 두 변은 $dr$과 $r\,d\theta$이므로 $dA\approx r\,dr\,d\theta$이다.}
+\label{fig:ko:fig-polar-basics}
+\end{figure}
+
+\begin{defbox}{일반 극영역 {\mdseries\color{navy!65}(General Polar Regions)}}
+주어진 각도 범위에서 원점에서 출발하는 각 반직선이 영역 $D$와 하나의 구간에서 만나면 반지름의 범위를 $\theta$에 따라 나타낼 수 있다.
+\[
+D=\{(r,\theta)\mid \alpha\le\theta\le\beta,\ h_1(\theta)\le r\le h_2(\theta)\}.
+\]
+
+\begin{keyformula}
+$\displaystyle
+\iint_D f(x, y) \, dA = \int_\alpha^\beta \int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta, r\sin\theta) \, r \, dr \, d\theta
+$
+\end{keyformula}
+
+넓이를 구하려면 $f(x,y)=1$로 둔다. 특히 $h_1(\theta)=0$, $h_2(\theta)=h(\theta)$이면 다음과 같다.
+\[
+\begin{aligned}
+A(D) &= \iint_D 1 \, dA \\
+  &= \int_\alpha^\beta \int_0^{h(\theta)} r \, dr \, d\theta \\
+  &= \int_\alpha^\beta \frac{1}{2}[h(\theta)]^2 \, d\theta
+\end{aligned}
+\]
+
+\end{defbox}
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{두 반원 사이 영역에서의 적분}
+윗반평면($y \ge 0$)에서 두 원 $x^2 + y^2 = 1$과 $x^2 + y^2 = 4$로 둘러싸인 영역 $R$에 대하여 $\iint_R (3x + 4y^2) \, dA$를 구하시오.
+
+\end{example}
+\solution
+
+극좌표로 나타낸 영역은 $R=\{(r,\theta)\mid 1\le r\le2,\ 0\le\theta\le\pi\}$이다. 반지름은 1에서 2까지 변하고 각도는 반 바퀴를 돈다.
+\[
+\begin{aligned}
+I &= \iint_R (3x + 4y^2) \, dA \\
+  &= \int_0^\pi \int_1^2 (3r\cos\theta + 4r^2\sin^2\theta) \, r \, dr \, d\theta \\
+  &= \int_0^\pi \left[ r^3\cos\theta + r^4\sin^2\theta \right]_{r=1}^{r=2} d\theta \\
+  &= \int_0^\pi (7\cos\theta + 15\sin^2\theta) \, d\theta
+\end{aligned}
+\]
+
+마지막 항에 반각공식(half-angle identity) $\sin^2\theta=\frac{1}{2}(1-\cos 2\theta)$를 적용한다.
+\[
+\begin{aligned}
+I &= \int_0^\pi \left[7\cos\theta+\frac{15}{2}(1-\cos 2\theta)\right]d\theta \\
+  &= \left[7\sin\theta+\frac{15}{2}\theta-\frac{15}{4}\sin 2\theta\right]_0^\pi \\
+  &= \boxed{\frac{15\pi}{2}}
+\end{aligned}
+\]
+
+\begin{figure}[tbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-polar-offcenter}
+\end{adjustbox}
+\caption{예제 1.2의 밑면. 원 $(x-1)^2+y^2=1$은 원점을 지난다. $-\pi/2\le\theta\le\pi/2$인 각 반직선은 $r=0$에서 원판에 들어가 $r=2\cos\theta$에서 나간다.}
+\label{fig:ko:fig-polar-offcenter}
+\end{figure}
+
+\begin{example}{중심이 원점에서 벗어난 원판 위의 부피}
+포물면 $z = x^2 + y^2$ 아래, $xy$평면 위, 그리고 원기둥 $x^2 + y^2 = 2x$ 내부에 있는 입체의 부피를 구하시오.
+
+\end{example}
+\solution
+
+원기둥의 방정식을 정리하면 $(x - 1)^2 + y^2 = 1$이고, 극좌표로 바꾸면 $r^2 = 2r\cos\theta$이다. 원점 $r=0$을 제외한 경계는 $r = 2\cos\theta$이다.
+
+밑면 원판 $D$는 오른쪽 반평면에 있으므로 극좌표 범위는 다음과 같다.
+\[
+-\frac{\pi}{2}\le\theta\le\frac{\pi}{2},\qquad 0\le r\le2\cos\theta.
+\]
+\[
+\begin{aligned}
+V &= \iint_D (x^2 + y^2) \, dA \\
+  &= \int_{-\pi/2}^{\pi/2} \int_0^{2\cos\theta} r^2 \cdot r \, dr \, d\theta \\
+  &= \int_{-\pi/2}^{\pi/2} \left[ \frac{r^4}{4} \right]_0^{2\cos\theta} d\theta \\
+  &= 4 \int_{-\pi/2}^{\pi/2} \cos^4\theta \, d\theta \\
+  &= 8 \int_0^{\pi/2} \left( \frac{1 + \cos 2\theta}{2} \right)^2 d\theta
+\end{aligned}
+\]
+
+마지막 단계에서는 짝함수의 대칭성을 이용했다. 반각공식을 한 번 더 적용한다.
+\[
+\begin{aligned}
+V &= 2 \int_0^{\pi/2} \left[ 1 + 2\cos 2\theta + \frac{1}{2}(1 + \cos 4\theta) \right] d\theta \\
+  &= 2 \left[ \frac{3}{2}\theta + \sin 2\theta + \frac{1}{8}\sin 4\theta \right]_0^{\pi/2} \\
+  &= \boxed{\frac{3\pi}{2}}
+\end{aligned}
+\]
+
+\section[더 생각해 보기 — 왜 넓이 요소에 \texorpdfstring{$r$}{r}이 붙을까?]{더 생각해 보기}
+\begin{thinkbox}{왜 넓이 요소에 \texorpdfstring{$r$}{r}이 붙을까?}
+
+각도 $d\theta$에 해당하는 호의 길이는 $r\,d\theta$다. 여기에 두께 $dr$을 곱하면 얇은 부채꼴 띠의 넓이를 근사할 수 있다. 반지름 $a$인 원판에서 $\int_0^{2\pi}\int_0^a r\,dr\,d\theta=\pi a^2$로 검산할 수 있다.
+
+\end{thinkbox}
+\begin{caution}
+$\tan\theta=y/x$는 $x\ne0$일 때만 쓸 수 있고 사분면을 구별하지 못한다. $(-1,1)$의 각은 $3\pi/4$이다. 예제 2에서는 $0\le r\le2\cos\theta$이므로 $\cos\theta\ge0$인 오른쪽 반평면만 훑는다.
+\end{caution}

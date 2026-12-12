@@ -1,0 +1,32 @@
+% Upward and downward normals on a graph z = g(x,y)
+\begin{tikzpicture}[x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=1.35, font=\small]
+\def\surfmesh{%
+  \fill[keyblue!10] plot[domain=-1:1, samples=15] (\x,-1,{1.5-0.35*(\x*\x+1)}) -- plot[domain=-1:1, samples=15] (1,\x,{1.5-0.35*(1+\x*\x)})
+    -- plot[domain=1:-1, samples=15] (\x,1,{1.5-0.35*(\x*\x+1)}) -- plot[domain=1:-1, samples=15] (-1,\x,{1.5-0.35*(1+\x*\x)}) -- cycle;
+  \foreach \t in {-1,-0.5,...,1} {
+    \draw[keyblue!55] plot[domain=-1:1, samples=15] (\t,\x,{1.5-0.35*(\t*\t+\x*\x)});
+    \draw[keyblue!55] plot[domain=-1:1, samples=15] (\x,\t,{1.5-0.35*(\x*\x+\t*\t)});}
+  \draw[axis] (0,0,0) -- (1.9,0,0) node[below left=-2pt] {$x$};
+  \draw[axis] (0,0,0) -- (0,1.9,0) node[right] {$y$};
+  \draw[axis] (0,0,0) -- (0,0,0.8);
+  \draw[black!35, dashed] (0,0,0.8) -- (0,0,1.5);
+  \draw[axis] (0,0,1.5) -- (0,0,2.5) node[above] {$z$};}
+\begin{scope}
+  \surfmesh
+  \foreach \a/\b in {0/0, 0.6/0.6, -0.6/0.6, 0.6/-0.6, -0.6/-0.6} {
+    \pgfmathsetmacro{\zz}{1.5-0.35*(\a*\a+\b*\b)}
+    \draw[vec, exteal] (\a,\b,\zz) -- ++({0.55*0.7*\a},{0.55*0.7*\b},0.55);
+    \fill (\a,\b,\zz) circle (0.9pt);}
+  \node[exteal!80!black, anchor=west] at (0,0.75,2.3) {$\mathbf{N}=\langle-g_x,-g_y,1\rangle$};
+  \node[font=\sffamily\small] at (1.4,1.4,-0.9) {(a) upward};
+\end{scope}
+\begin{scope}[shift={(0,4.3,0)}]
+  \surfmesh
+  \foreach \a/\b in {0/0, 0.6/0.6, -0.6/0.6, 0.6/-0.6, -0.6/-0.6} {
+    \pgfmathsetmacro{\zz}{1.5-0.35*(\a*\a+\b*\b)}
+    \draw[vec, amber] (\a,\b,\zz) -- ++({-0.55*0.7*\a},{-0.55*0.7*\b},-0.55);
+    \fill (\a,\b,\zz) circle (0.9pt);}
+  \node[amber!90!black, anchor=west] at (0,0.75,2.3) {$-\mathbf{N}$};
+  \node[font=\sffamily\small] at (1.4,1.4,-0.9) {(b) downward};
+\end{scope}
+\end{tikzpicture}

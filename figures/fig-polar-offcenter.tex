@@ -1,0 +1,22 @@
+% Off-center disk (x-1)^2+y^2<=1, r = 2 cos(theta)
+\begin{tikzpicture}[scale=1.55, font=\small]
+  \fill[keyblue!14] (1,0) circle (1);
+  \draw[keyblue, line width=1pt] (1,0) circle (1);
+  \draw[axis] (-0.6,0) -- (2.55,0) node[below] {$x$};
+  \draw[axis] (0,-1.25) -- (0,1.35) node[left] {$y$};
+  \fill (1,0) circle (1pt) node[below] {$(1,0)$};
+  \node[below left] at (0,0) {$O$};
+  \node[below] at (2,0) {$2$};
+  % a ray at theta = 35 degrees
+  \pgfmathsetmacro{\R}{2*cos(35)}
+  \draw[exteal, line width=1.1pt] (0,0) -- (35:\R);
+  \fill[exteal] (35:\R) circle (1.4pt);
+  \node[exteal, above right=-1pt, fill=white, inner sep=1.5pt] at (35:\R) {$r=2\cos\theta$};
+  \draw[exteal, -{Stealth[length=2mm]}] (0.45,0) arc (0:35:0.45);
+  \node[exteal] at (17:0.66) {$\theta$};
+  % limiting rays
+  \draw[hidden] (0,0) -- (90:1.2) node[right, font=\footnotesize, black] {$\theta=\frac{\pi}{2}$};
+  \draw[hidden] (0,0) -- (-90:1.15) node[right, font=\footnotesize, black] {$\theta=-\frac{\pi}{2}$};
+  \node[keyblue, font=\footnotesize, anchor=west] at (1.75,-0.85) {$(x-1)^2+y^2=1$};
+  \node[navy] at (1.05,0.45) {$D$};
+\end{tikzpicture}

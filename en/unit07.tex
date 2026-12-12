@@ -1,0 +1,100 @@
+%% ======================================================================
+% Unit 7  §13.3  The Fundamental Theorem for Line Integrals
+%% ======================================================================
+\unit{§13.3}{The Fundamental Theorem for Line Integrals}{The Fundamental Theorem for Line Integrals {\normalfont(§13.3)}}{}{§13.3\quad The Fundamental Theorem for Line Integrals}
+
+\section{Key Concepts}
+
+\begin{thmbox}{Fundamental Theorem for Line Integrals}
+\hyp Suppose $C$ is a piecewise smooth curve parametrized by $\mathbf{r}(t)$ for $a\le t\le b$. If $\nabla f$ is continuous along the curve, then
+
+\conc
+\[
+\int_C \nabla f \cdot d\mathbf{r} = f(\mathbf{r}(b)) - f(\mathbf{r}(a))
+\]
+
+\end{thmbox}
+\begin{defbox}{Path Independence}
+A line integral $\int_C\mathbf{F}\cdot d\mathbf{r}$ is path independent in $D$ if its value depends only on the endpoints. This is equivalent to having zero integral around every closed path in the domain.
+\[
+\oint_C\mathbf{F}\cdot d\mathbf{r}=0.
+\]
+
+If $D$ is open and connected and $\mathbf{F}$ is continuous, path independence is equivalent to the existence of a potential $f$ with $\mathbf{F}=\nabla f$.
+
+\end{defbox}
+\begin{thmbox}{Test for a Conservative Field in the Plane}
+For a $C^1$ field $\mathbf{F}=P\mathbf{i}+Q\mathbf{j}$, a necessary condition for the field to be conservative is
+\[
+P_y=Q_x,\qquad \frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}.
+\]
+
+The converse holds on an \textbf{open, simply connected domain}. Every closed curve in such a domain can be contracted to a point without leaving the domain.
+
+\end{thmbox}
+\begin{thmbox}{Conservation of Energy}
+Suppose only conservative forces act. Write $\mathbf{F}=-\nabla U$, where $U$ is potential energy and $K=\tfrac{1}{2}m\|\mathbf{v}\|^2$ is kinetic energy. Then
+\[
+U(A)+K(A)=U(B)+K(B).
+\]
+
+\end{thmbox}
+\Needspace{16\baselineskip}
+\section{Worked Examples}
+
+\begin{example}{Finding a Potential and Evaluating Work}
+For $\mathbf{F}(x, y) = (3 + 2xy)\mathbf{i} + (x^2 - 3y^2)\mathbf{j}$, (a) find $f$ such that $\mathbf{F} = \nabla f$ and (b) evaluate $\int_C \mathbf{F} \cdot d\mathbf{r}$ along $C\colon \mathbf{r}(t) = e^t\sin t \mathbf{i} + e^t\cos t \mathbf{j} \; (0 \le t \le \pi)$.
+
+\end{example}
+\solution
+
+\solpart{(a)}Since $P_y = 2x = Q_x$ and $\mathbb{R}^2$ is open and simply connected, $\mathbf{F}$ is conservative.
+
+Integrate $f_x = 3 + 2xy$ with respect to $x$ to obtain $f(x, y) = 3x + x^2 y + g(y)$.
+
+Differentiate with respect to $y$ and compare with the second component.
+\[
+\begin{aligned}
+f_y&=x^2+g'(y)=x^2-3y^2, \\
+g'(y)&=-3y^2,\qquad g(y)=-y^3+K, \\
+f(x,y)&=\boxed{3x+x^2y-y^3+K}.
+\end{aligned}
+\]
+
+\solpart{(b)}The endpoints are $\mathbf{r}(0)=(0,1)$ and $\mathbf{r}(\pi)=(0,-e^\pi)$. Choose $K=0$ and apply the fundamental theorem for line integrals.
+\[
+\begin{aligned}
+\int_C \mathbf{F} \cdot d\mathbf{r} &= f(0, -e^\pi) - f(0, 1) = e^{3\pi} - (-1) \\
+  &= \boxed{e^{3\pi} + 1}
+\end{aligned}
+\]
+
+\begin{example}{A Potential in Three Dimensions}
+For $\mathbf{F}(x, y, z) = y^2\mathbf{i} + (2xy + e^{3z})\mathbf{j} + 3ye^{3z}\mathbf{k}$, find $f$ such that $\nabla f = \mathbf{F}$.
+
+\end{example}
+\solution
+
+Integrating the first component gives $f_x=y^2\implies f(x,y,z)=xy^2+g(y,z)$.
+
+Compare the partial derivatives with the remaining components in turn.
+\[
+\begin{aligned}
+f_y&=2xy+g_y(y,z)=2xy+e^{3z}, \\
+g_y(y,z)&=e^{3z},\qquad g(y,z)=ye^{3z}+h(z), \\
+f_z&=3ye^{3z}+h'(z)=3ye^{3z}, \\
+h'(z)&=0,\qquad h(z)=K.
+\end{aligned}
+\]
+
+Thus $f(x, y, z) = \tboxed{xy^2 + ye^{3z} + K}$.
+
+\section[Think Further — Why is the constant of integration a function \texorpdfstring{$g(y,z)$}{g(y,z)}?]{Think Further}
+\begin{thinkbox}{Why is the constant of integration a function \texorpdfstring{$g(y,z)$}{g(y,z)}?}
+
+Differentiating with respect to $x$ eliminates every function of $y,z$ alone. In Example 2, adding only a numerical constant would lose the term $ye^{3z}$. Check the result by recovering all three components through differentiation.
+
+\end{thinkbox}
+\begin{caution}
+In mathematics we write $\mathbf{F}=\nabla f$, whereas in mechanics $\mathbf{F}=-\nabla U$. Hence $f=-U+C$, and the work done by the force equals $f(B)-f(A)=U(A)-U(B)$.
+\end{caution}

@@ -1,0 +1,20 @@
+% Example 4.2: cross section of the solid above the cone and inside rho = cos(phi)
+\begin{tikzpicture}[scale=5.2, font=\small]
+  \fill[keyblue!16] (0,0) -- (0.5,0.5) arc (0:180:0.5) -- cycle;
+  \draw[black!45] (0,0.5) circle (0.5);
+  \draw[keyblue, line width=1pt] (0.5,0.5) arc (0:180:0.5);
+  \draw[navy, line width=1pt] (-0.72,0.72) -- (0,0) -- (0.72,0.72);
+  \draw[axis] (-0.75,0) -- (0.85,0) node[right] {$r$};
+  \draw[axis] (0,-0.08) -- (0,1.15) node[above] {$z$};
+  \node[navy, right, font=\footnotesize] at (0.72,0.72) {$z=r\ \ (\phi=\pi/4)$};
+  \node[keyblue, font=\footnotesize, anchor=south west] at (0.36,0.86) {$\rho=\cos\phi$};
+  \fill (0,0.5) circle (0.25pt) node[left, font=\scriptsize] {$\tfrac12$};
+  \node[left, font=\scriptsize] at (0,1) {$1$};
+  % ray at phi = 25 deg
+  \pgfmathsetmacro{\c}{cos(25)}
+  \draw[exteal, line width=1.2pt, -{Stealth[length=2.2mm]}] (0,0) -- ({\c*sin(25)},{\c*cos(25)});
+  \node[exteal!80!black, font=\footnotesize, right] at ({0.55*\c*sin(25)},{0.55*\c*cos(25)}) {$\rho$};
+  \draw[deeppurple, line width=0.8pt] (0,0.22) arc (90:65:0.22);
+  \node[deeppurple, font=\footnotesize] at (77:0.3) {$\phi$};
+  \node[navy, font=\footnotesize] at (-0.12,0.42) {$E$};
+\end{tikzpicture}

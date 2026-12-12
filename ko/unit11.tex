@@ -1,0 +1,134 @@
+%% ======================================================================
+% Unit 11  §13.7  면적분
+%% ======================================================================
+\unit{§13.7}{면적분}{면적분 {\normalfont(§13.7)}}{Surface Integrals}{§13.7\quad 면적분}
+
+\section{핵심 개념}
+
+\begin{defbox}{스칼라 함수의 면적분 {\mdseries\color{navy!65}(Surface Integrals of Scalar Functions)}}
+영역 $D$ 위에서 매개화된 곡면 $\mathbf{r}(u,v)$의 넓이 요소에 함수값을 곱해 적분한다.
+
+\begin{keyformula}
+$\displaystyle
+\iint_S f(x,y,z)\,dS=\iint_D f(\mathbf{r}(u,v))\,\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA.
+$
+\end{keyformula}
+
+그래프 $z=g(x,y)$에서는 다음과 같다.
+
+\begin{keyformula}
+$\displaystyle
+\iint_S f(x,y,z)\,dS=\iint_D f(x,y,g(x,y))\sqrt{1+g_x^2+g_y^2}\,dA.
+$
+\end{keyformula}
+
+\end{defbox}
+\begin{defbox}{유향곡면 {\mdseries\color{navy!65}(Oriented Surface)}}
+연속인 단위법선벡터장(unit normal field)을 선택할 수 있으면 가향곡면(orientable surface)이고, 한 방향을 지정하면 유향곡면이다. 뫼비우스 띠는 비가향곡면(nonorientable surface)이다.
+
+정칙 매개화(regular parametrization)가 정하는 단위법선벡터는 다음과 같다.
+\[
+\mathbf{n}=\frac{\mathbf{r}_u\times\mathbf{r}_v}{\|\mathbf{r}_u\times\mathbf{r}_v\|}.
+\]
+
+입체를 둘러싼 닫힌 곡면의 양의 방향은 바깥쪽(outward)이다.
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-up-down-normals}
+\end{adjustbox}
+\caption{그래프 $z=g(x,y)$의 두 방향. (a) 위쪽: $\mathbf{N}=\langle-g_x,-g_y,1\rangle$의 $\mathbf{k}$성분이 양수이다. (b) 아래쪽: $-\mathbf{N}$. 방향을 바꾸면 유량의 부호는 바뀌지만 $\iint_S f\,dS$의 값은 그대로이다.}
+\label{fig:ko:fig-up-down-normals}
+\end{figure}
+
+\begin{defbox}{유량 적분 {\mdseries\color{navy!65}(Flux Integral)}}
+유향곡면을 통과하는 벡터장 $\mathbf{F}$의 유량(flux)은 법선 방향 성분의 면적분이다. 위에서 정한 법선 방향을 쓰면 다음과 같다.
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\iint_S\mathbf{F}\cdot d\mathbf{S} &= \iint_S\mathbf{F}\cdot\mathbf{n}\,dS \\
+  &= \iint_D\mathbf{F}(\mathbf{r}(u,v))\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,dA
+\end{aligned}
+$
+\end{keyformula}
+
+위쪽 방향(upward orientation)의 그래프 $z=g(x,y)$에서는 $P,Q,R$을 $(x,y,g(x,y))$에서 계산한다.
+
+\begin{keyformula}
+$\displaystyle
+\iint_S\mathbf{F}\cdot d\mathbf{S}=\iint_D(-Pg_x-Qg_y+R)\,dA.
+$
+\end{keyformula}
+
+\end{defbox}
+\begin{caution}
+아래쪽 방향에서는 유량에 $-1$을 곱한다. 방향을 바꿔도 스칼라 함수의 면적분은 변하지 않는다.
+\end{caution}
+
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{단위구면에서의 스칼라 함수 면적분}
+단위구면 $S\colon x^2 + y^2 + z^2 = 1$에 대하여 $\iint_S x^2 \, dS$를 계산하시오.
+
+\end{example}
+\solution
+
+매개화 $\mathbf{r}(\phi,\theta)=\langle\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi\rangle$에서 $\|\mathbf{r}_\phi\times\mathbf{r}_\theta\|=\sin\phi$이다.
+\[
+\begin{aligned}
+\iint_S x^2 \, dS &= \int_0^{2\pi} \int_0^\pi (\sin\phi\cos\theta)^2 \sin\phi \, d\phi \, d\theta \\
+  &= \left( \int_0^{2\pi} \cos^2\theta \, d\theta \right) \left( \int_0^\pi \sin^3\phi \, d\phi \right) \\
+  &= \pi \cdot \left[ -\cos\phi + \frac{1}{3}\cos^3\phi \right]_0^\pi \\
+  &= \pi \cdot \frac{4}{3} = \boxed{\frac{4\pi}{3}}
+\end{aligned}
+\]
+
+\begin{figure}[tbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-closed-paraboloid}
+\end{adjustbox}
+\caption{예제 11.2의 닫힌 곡면. 바깥 법선은 포물면 $S_1$에서는 위쪽 바깥을, 밑면 원판 $S_2$에서는 아래쪽 $\mathbf{n}=-\mathbf{k}$를 향한다.}
+\label{fig:ko:fig-closed-paraboloid}
+\end{figure}
+
+\begin{example}{닫힌 곡면을 통과하는 바깥 유량}
+$\mathbf{F}(x, y, z) = y\mathbf{i} + x\mathbf{j} + z\mathbf{k}$이고 $S$가 포물면 $z = 1 - x^2 - y^2$과 평면 $z = 0$으로 둘러싸인 입체의 경계곡면(양의 방향, 즉 바깥 방향)일 때, $\iint_S \mathbf{F} \cdot d\mathbf{S}$를 구하시오.
+
+\end{example}
+\solution
+
+경계곡면 $S=S_1\cup S_2$를 포물면 윗면 $S_1$과 밑면 원판 $S_2$로 나눈다.
+
+\solpart{윗면}$S_1$에서는 법선이 위쪽을 향한다. $g(x,y)=1-x^2-y^2$이고 $g_x=-2x,\ g_y=-2y$이다. 사영 영역은 $D=\{(x,y)\mid x^2+y^2\le1\}$이다.
+\[
+\begin{aligned}
+\iint_{S_1} \mathbf{F} \cdot d\mathbf{S} &= \iint_D [-y(-2x) - x(-2y) + (1 - x^2 - y^2)] \, dA \\
+  &= \iint_D (1 + 4xy - x^2 - y^2) \, dA \\
+  &= \int_0^{2\pi} \int_0^1 (1 + 4r^2\cos\theta\sin\theta - r^2) \, r \, dr \, d\theta \\
+  &= \int_0^{2\pi} \left( \frac{1}{4} + \cos\theta\sin\theta \right) d\theta \\
+  &= \frac{\pi}{2}
+\end{aligned}
+\]
+
+\solpart{밑면}$S_2$에서는 $\mathbf{n}=-\mathbf{k}$이고 $z=0$이므로 다음과 같다.
+\[
+\begin{aligned}
+\iint_{S_2}\mathbf{F}\cdot(-\mathbf{k})\,dS &= \iint_D(-z)\,dA = 0
+\end{aligned}
+\]
+
+따라서 전체 유량은 $\frac{\pi}{2} + 0 = \tboxed{\dfrac{\pi}{2}}$이다.
+
+\section[더 생각해 보기 — 유량에서 왜 제곱근이 사라질까?]{더 생각해 보기}
+\begin{thinkbox}{유량에서 왜 제곱근이 사라질까?}
+
+위쪽 그래프의 법선벡터를 $\mathbf{N}=(-g_x,-g_y,1)$로 두면 $\mathbf{n}=\mathbf{N}/\|\mathbf{N}\|$, $dS=\|\mathbf{N}\|dA$이므로 $\mathbf{n}\,dS=\mathbf{N}\,dA$이다. 여기에 제곱근을 다시 곱하면 면적 보정이 중복된다. $P,Q,R$에는 모두 $z=g(x,y)$를 대입한다.
+
+\textbf{예제 1 검산}\enspace 대칭성으로 $x^2,y^2,z^2$의 면적분은 같다. 합은 단위구면의 넓이 $4\pi$이므로 각각 $4\pi/3$이다.
+
+\end{thinkbox}

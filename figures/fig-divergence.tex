@@ -1,0 +1,27 @@
+% (a) closed surface with outward normals; (b) hemisphere closed by its base disk
+\begin{tikzpicture}[font=\small]
+\begin{scope}
+  \shade[ball color=keyblue!12, opacity=0.9] (0,0) circle (1.5);
+  \draw[keyblue!70] (0,0) circle (1.5);
+  \draw[keyblue!60, dashed] (1.5,0) arc (0:180:1.5 and 0.42);
+  \draw[keyblue!70] (-1.5,0) arc (180:360:1.5 and 0.42);
+  \foreach \a in {0,45,...,315} \draw[vec, exteal] (\a:1.5) -- (\a:2.25);
+  \node[navy] at (-0.55,0.55) {$E$};
+  \node[keyblue!80!black] at (1.15,1.35) {$S$};
+  \node[font=\footnotesize, black!70] at (0,-2.55) {outward normal on $S=\partial E$};
+  \node[font=\sffamily\small] at (0,-3.15) {(a)};
+\end{scope}
+\begin{scope}[xshift=6.3cm, yshift=-0.6cm]
+  \fill[keyblue!14] (-1.5,0) arc (180:0:1.5) arc (0:-180:1.5 and 0.42);
+  \fill[amber!22] (0,0) ellipse (1.5 and 0.42);
+  \draw[amber!90!black, line width=0.8pt] (0,0) ellipse (1.5 and 0.42);
+  \draw[keyblue!80, line width=0.8pt] (-1.5,0) arc (180:0:1.5);
+  \foreach \a in {20,60,90,120,160} \draw[vec, exteal] (\a:1.5) -- (\a:2.2);
+  \foreach \x in {-0.8,0,0.8} \draw[vec, amber!90!black] (\x,0) -- (\x,-0.75);
+  \node[keyblue!80!black] at (-0.75,0.85) {$S$};
+  \node[amber!90!black, font=\footnotesize] at (1.75,-0.55) {$D$};
+  \node[amber!90!black, font=\footnotesize] at (0.42,-1.0) {$\mathbf{n}=-\mathbf{k}$};
+  \node[font=\footnotesize, black!70] at (0,-1.95) {add the base $D$ to close the surface};
+  \node[font=\sffamily\small] at (0,-2.55) {(b)};
+\end{scope}
+\end{tikzpicture}

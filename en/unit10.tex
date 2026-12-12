@@ -1,0 +1,120 @@
+%% ======================================================================
+% Unit 10  §13.6  Parametric Surfaces and Their Areas
+%% ======================================================================
+\unit{§13.6}{Parametric Surfaces and Their Areas}{Parametric Surfaces and Their Areas {\normalfont(§13.6)}}{}{§13.6\quad Parametric Surfaces and Their Areas}
+
+\section{Key Concepts}
+
+\begin{defbox}{Parametric Surface}
+A parametric surface $S$ is the image of a region $D\subseteq\mathbb{R}^2$ under a vector-valued function
+\[
+\mathbf{r}(u,v)=x(u,v)\mathbf{i}+y(u,v)\mathbf{j}+z(u,v)\mathbf{k}.
+\]
+
+\end{defbox}
+\concepthead{Common Parametrizations}
+\textbf{Plane.} Use a point $\mathbf{r}_0$ on the plane and two nonparallel direction vectors $\mathbf{a},\mathbf{b}$.
+\[
+\mathbf{r}(u,v)=\mathbf{r}_0+u\mathbf{a}+v\mathbf{b}.
+\]
+
+\textbf{Sphere.} For $x^2+y^2+z^2=a^2$ take $0\le\phi\le\pi$ and $0\le\theta\le2\pi$.
+\[
+\mathbf{r}(\phi,\theta)=\langle a\sin\phi\cos\theta,a\sin\phi\sin\theta,a\cos\phi\rangle.
+\]
+
+\textbf{Cylinder.} For $x^2+y^2=a^2$ take $0\le\theta\le2\pi$ and let the height vary.
+\[
+\mathbf{r}(\theta,z)=\langle a\cos\theta,a\sin\theta,z\rangle.
+\]
+
+\textbf{Graph.} For $z=f(x,y)$, use the coordinates in the base plane as parameters.
+\[
+\mathbf{r}(x,y)=\langle x,y,f(x,y)\rangle.
+\]
+
+\textbf{Surface of revolution.} Rotate $y=f(x)$ about the $x$-axis through $0\le\theta\le2\pi$.
+\[
+\mathbf{r}(x,\theta)=\langle x,f(x)\cos\theta,f(x)\sin\theta\rangle.
+\]
+
+\begin{defbox}{Tangent Plane}
+For a $C^1$ parametrization, $\mathbf{r}_u$ and $\mathbf{r}_v$ are tangent vectors to the coordinate curves. If $\mathbf{r}_u\times\mathbf{r}_v\ne\mathbf{0}$, the surface patch is smooth at that point, and the cross product is normal to the tangent plane.
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-param-surface}
+\end{adjustbox}
+\caption{A parametrization maps a small rectangle $du\times dv$ in $D$ to a small curved patch. The tangent vectors $\mathbf{r}_u\,du$ and $\mathbf{r}_v\,dv$ span a parallelogram of area $\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$, and $\mathbf{r}_u\times\mathbf{r}_v$ is normal to the surface (right-hand rule: $\mathbf{r}_u$, then $\mathbf{r}_v$).}
+\label{fig:en:fig-param-surface}
+\end{figure}
+
+\begin{defbox}{Surface Area}
+For a parametrization that covers the surface once except on a set of area zero,
+
+\begin{keyformula}
+$\displaystyle
+A(S)=\iint_D\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA.
+$
+\end{keyformula}
+
+For the graph $z=f(x,y)$, this becomes
+
+\begin{keyformula}
+$\displaystyle
+A(S)=\iint_D\sqrt{1+\left(\frac{\partial z}{\partial x}\right)^2+\left(\frac{\partial z}{\partial y}\right)^2}\,dA.
+$
+\end{keyformula}
+
+\end{defbox}
+\Needspace{16\baselineskip}
+\section{Worked Examples}
+
+\begin{example}{A Tangent Plane to a Parametric Surface}
+Find the tangent plane to the surface $x = u^2, \; y = v^2, \; z = u + 2v$ at $(1, 1, 3)$.
+
+\end{example}
+\solution
+
+The tangent vectors are $\mathbf{r}_u=2u\mathbf{i}+\mathbf{k},\ \mathbf{r}_v=2v\mathbf{j}+2\mathbf{k}$, so
+\[
+\begin{aligned}
+\mathbf{r}_u \times \mathbf{r}_v &= \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2u & 0 & 1 \\ 0 & 2v & 2 \end{vmatrix} \\
+  &= -2v\mathbf{i} - 4u\mathbf{j} + 4uv\mathbf{k}
+\end{aligned}
+\]
+
+The point $(1, 1, 3)$ corresponds to $u = 1, \; v = 1$, giving the normal $\langle -2, -4, 4 \rangle$.
+
+The tangent plane therefore has equation
+\[
+\begin{aligned}
+-2(x-1)-4(y-1)+4(z-3)&=0, \\
+&\boxed{x+2y-2z+3=0}.
+\end{aligned}
+\]
+
+\begin{example}{Area of a Paraboloid}
+Find the area of the portion of the paraboloid $z = x^2 + y^2$ below the plane $z = 9$.
+
+\end{example}
+\solution
+
+The projection $D$ is the disk $x^2 + y^2 \le 9$, and $z_x = 2x, \; z_y = 2y$.
+\[
+\begin{aligned}
+A &= \iint_D \sqrt{1 + (2x)^2 + (2y)^2} \, dA \\
+  &= \int_0^{2\pi} \int_0^3 \sqrt{1 + 4r^2} \, r \, dr \, d\theta \\
+  &= 2\pi \left[ \frac{1}{8} \cdot \frac{2}{3} (1 + 4r^2)^{3/2} \right]_0^3 \\
+  &= \boxed{\frac{\pi}{6} (37\sqrt{37} - 1)}
+\end{aligned}
+\]
+
+\section[Think Further — Does a zero cross product imply a sharp point?]{Think Further}
+\begin{thinkbox}{Does a zero cross product imply a sharp point?}
+
+At the poles of a sphere, $\mathbf{r}_\theta=\mathbf{0}$, yet the sphere is smooth. Near the north pole, use $z=\sqrt{a^2-x^2-y^2}$ to obtain the tangent plane $z=a$. When computing area, choose bounds that cover the surface once except on sets of area zero, such as boundary curves.
+
+\end{thinkbox}

@@ -1,0 +1,108 @@
+%% ======================================================================
+% Unit 13  §13.9  발산 정리
+%% ======================================================================
+\unit{§13.9}{발산 정리}{발산 정리 {\normalfont(§13.9)}}{The Divergence Theorem}{§13.9\quad 발산 정리}
+
+\section{핵심 개념}
+
+\begin{thmbox}{발산 정리(Divergence Theorem) 또는 가우스 정리 {\mdseries\color{navy!65}(Gauss's Theorem)}}
+\hyp $E$가 유계 입체영역이고 $S=\partial E$가 바깥 방향을 갖는 조각별로 매끄러운 경계곡면이라 하자. $\mathbf{F}$가 입체와 그 경계를 포함하는 열린 집합에서 연속인 1계 편도함수를 가지면 다음이 성립한다.
+
+\conc
+\[
+\iint_S \mathbf{F} \cdot d\mathbf{S} = \iiint_E \operatorname{div} \mathbf{F} \, dV
+\]
+
+닫힌 곡면을 통과하는 총 바깥 유량은 내부 입체에서 발산을 적분한 값과 같다.
+
+\end{thmbox}
+\begin{defbox}{원천과 싱크 {\mdseries\color{navy!65}(Sources and Sinks)}}
+\begin{itemize}
+\item $\operatorname{div}\mathbf{F}(P)>0$이면 $P$ 주변의 작은 영역에서 순유량이 바깥으로 나간다. 이런 점을 원천(source)이라 한다.
+\item $\operatorname{div}\mathbf{F}(P)<0$이면 $P$ 주변의 작은 영역에서 순유량이 안으로 들어온다. 이런 점을 싱크(sink)라 한다.
+\end{itemize}
+
+\end{defbox}
+\concepthead{미적분학의 기본정리와 그 확장 {\mdseries\color{navy!65}(Fundamental Theorems of Calculus)}}
+각 정리는 영역에서 도함수를 적분한 값을 경계에서의 함수값이나 적분과 연결한다. 여기서 $A=\mathbf{r}(a)$와 $B=\mathbf{r}(b)$는 경로의 시점과 종점이다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.36\linewidth}>{\centering\arraybackslash}X}
+\toprule[0pt]
+\rowcolor{navy}\thead{정리} & \thead{공식} \\
+\rowcolor{softblue}미적분학의 기본정리 & $\displaystyle \int_a^b F'(x)\,dx=F(b)-F(a)$ \\
+선적분의 기본정리 & $\displaystyle \int_C\nabla f\cdot d\mathbf{r}=f(B)-f(A)$ \\
+\rowcolor{softblue}그린 정리 & $\displaystyle \iint_D(Q_x-P_y)\,dA=\oint_C(P\,dx+Q\,dy)$ \\
+스토크스 정리 & $\displaystyle \iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}=\oint_C\mathbf{F}\cdot d\mathbf{r}$ \\
+\rowcolor{softblue}발산 정리 & $\displaystyle \iiint_E\nabla\cdot\mathbf{F}\,dV=\iint_S\mathbf{F}\cdot d\mathbf{S}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-divergence}
+\end{adjustbox}
+\caption{(a) 바깥 법선을 갖는 닫힌 곡면. 발산 정리는 이 곡면이 둘러싼 입체에 적용된다. (b) 열린 곡면(윗반구면)에는 바깥 법선이 $-\mathbf{k}$인 밑판 $D$를 붙여 닫는다. 그러면 $\iint_{S}=\iiint_E\operatorname{div}\mathbf{F}\,dV-\iint_{D}$이다.}
+\label{fig:ko:fig-divergence}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{단위구면을 통과하는 유량}
+벡터장 $\mathbf{F}(x,y,z)=z\mathbf{i}+y\mathbf{j}+x\mathbf{k}$가 단위구면 $S\colon x^2+y^2+z^2=1$을 통과하는 바깥 유량을 구하시오.
+
+\end{example}
+\solution
+
+$\operatorname{div} \mathbf{F} = \frac{\partial}{\partial x}(z) + \frac{\partial}{\partial y}(y) + \frac{\partial}{\partial z}(x) = 1$이다.
+
+단위구 $B$에 발산 정리를 적용한다.
+\[
+\begin{aligned}
+\iint_S \mathbf{F} \cdot d\mathbf{S} &= \iiint_B 1 \, dV = V(B) = \boxed{\frac{4\pi}{3}}
+\end{aligned}
+\]
+
+\begin{example}{조각별로 매끄러운 경계곡면의 유량}
+$\mathbf{F}(x, y, z) = xy\mathbf{i} + (y^2 + e^{xz^2})\mathbf{j} + \sin(xy)\mathbf{k}$이고 $S$가 포물기둥 $z = 1 - x^2$과 세 평면 $z = 0, \; y = 0, \; y + z = 2$로 둘러싸인 입체 $E$의 경계곡면(바깥 방향)일 때, $\iint_S \mathbf{F} \cdot d\mathbf{S}$를 구하시오.
+
+\end{example}
+\solution
+
+$\operatorname{div} \mathbf{F} = y + 2y + 0 = 3y$이다.
+
+$E$를 제3형 영역으로 나타낸다. $y$에 대해 먼저 적분하도록 범위를 정하면 다음과 같다.
+\[
+-1\le x\le1,\qquad 0\le z\le1-x^2,\qquad 0\le y\le2-z.
+\]
+\[
+\begin{aligned}
+\iint_S \mathbf{F} \cdot d\mathbf{S} &= \iiint_E 3y \, dV \\
+  &= 3 \int_{-1}^1 \int_0^{1-x^2} \int_0^{2-z} y \, dy \, dz \, dx \\
+  &= 3 \int_{-1}^1 \int_0^{1-x^2} \frac{(2 - z)^2}{2} \, dz \, dx \\
+  &= \frac{3}{2} \int_{-1}^1 \left[ -\frac{(2 - z)^3}{3} \right]_0^{1-x^2} dx
+\end{aligned}
+\]
+
+남은 피적분함수는 짝함수이므로 구간의 절반에서 적분할 수 있다.
+\[
+\begin{aligned}
+\iint_S\mathbf{F}\cdot d\mathbf{S} &= -\frac{1}{2}\int_{-1}^1\left[(x^2+1)^3-8\right]\,dx \\
+  &= -\int_0^1(x^6+3x^4+3x^2-7)\,dx \\
+  &= -\left[\frac{x^7}{7}+\frac{3x^5}{5}+x^3-7x\right]_0^1 = \boxed{\frac{184}{35}}
+\end{aligned}
+\]
+
+\section[더 생각해 보기 — 열린 면에 뚜껑을 붙이면 어떤 부호일까?]{더 생각해 보기}
+\begin{thinkbox}{열린 면에 뚜껑을 붙이면 어떤 부호일까?}
+
+윗반구면 $S$와 밑판 $D$로 단위 반구를 닫고 $\mathbf{F}=(0,0,z+1)$의 바깥 유량을 구하자. 발산이 1이므로 전체 유량은 반구 부피 $2\pi/3$이다. 밑판의 바깥 법선은 $-\mathbf{k}$이므로 밑판 유량은 $-\pi$다. 따라서 윗반구면 유량은 $2\pi/3-(-\pi)=5\pi/3$이다.
+
+\end{thinkbox}
+\begin{caution}
+$\mathbf{F}=\mathbf{r}/\|\mathbf{r}\|^3$은 원점 밖에서 발산이 0이다. 단위구면에서는 바깥 단위법선과 같아 유량이 $4\pi$이다. 내부 원점에서 정의되지 않으므로 구 전체에 발산 정리를 적용할 수 없다. 작은 구를 도려내면 안쪽 경계의 바깥 법선은 원점을 향한다.
+\end{caution}

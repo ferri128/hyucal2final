@@ -1,0 +1,40 @@
+% (a) right-hand rule;  (b) spherical cap and disk sharing the boundary (Example 12.2)
+\begin{tikzpicture}[font=\small]
+\begin{scope}
+  \shade[top color=keyblue!25, bottom color=keyblue!8] (-2,0) .. controls (-1.8,1.6) and (-0.8,2.0) .. (0,2.0) .. controls (0.8,2.0) and (1.8,1.6) .. (2,0) arc (0:-180:2 and 0.6);
+  \draw[keyblue!70, line width=0.6pt] (-2,0) .. controls (-1.8,1.6) and (-0.8,2.0) .. (0,2.0) .. controls (0.8,2.0) and (1.8,1.6) .. (2,0);
+  \draw[keyblue!40, dashed] (2,0) arc (0:180:2 and 0.6);
+  \draw[navy, line width=1.2pt, postaction={decorate}, decoration={markings,
+      mark=at position 0.3 with {\arrow{Stealth[length=2.8mm,width=2mm]}},
+      mark=at position 0.75 with {\arrow{Stealth[length=2.8mm,width=2mm]}}}] (-2,0) arc (180:360:2 and 0.6);
+  \node[navy, below] at (0.9,-0.6) {$C=\partial S$};
+  \node[keyblue!80!black] at (-0.9,0.9) {$S$};
+  \draw[vec, deeppurple] (0,2.0) -- (0,3.0) node[above] {$\mathbf{n}$};
+  \draw[deeppurple, line width=0.9pt, -{Stealth[length=2.2mm]}] (-0.35,2.45) arc (200:520-30:0.35 and 0.12);
+  \node[font=\footnotesize, align=center, black!70] at (0,-1.45) {thumb along $\mathbf{n}$, fingers along $C$};
+  \node[font=\sffamily\small] at (0,-2.15) {(a)};
+\end{scope}
+\begin{scope}[xshift=7.3cm, yshift=-1.3cm, scale=1.35]
+  \draw[black!30] (0,0) circle (2);
+  \draw[black!35, dashed] (-1,-0.35) -- (-1,2.3) (1,-0.35) -- (1,2.3);
+  \draw[axis] (-2.3,0) -- (2.4,0) node[right] {$x$};
+  \draw[axis] (0,-0.3) -- (0,2.85) node[above] {$z$};
+  \draw[keyblue, line width=2.2pt] (60:2) arc (60:120:2);
+  \draw[exteal, line width=2.2pt] (-1,1.732) -- (1,1.732);
+  \draw[amber, line width=1.8pt, dash pattern=on 4pt off 2pt] (-1,0) -- (1,0);
+  \draw[vec, keyblue] (-0.35,1.969) -- (-0.35,2.6);
+  \draw[vec, exteal] (0.5,1.732) -- (0.5,2.3);
+  % boundary circle C at z = sqrt(3), counterclockwise seen from above:
+  % at x = 1 it moves into the page (+y), at x = -1 out of the page (-y)
+  \draw[navy, line width=0.8pt] (1,1.732) circle (0.1);
+  \draw[navy, line width=0.6pt] (0.93,1.662) -- (1.07,1.802) (0.93,1.802) -- (1.07,1.662);
+  \draw[navy, line width=0.8pt] (-1,1.732) circle (0.1); \fill[navy] (-1,1.732) circle (0.03);
+  \node[navy, right=2pt] at (1.05,1.732) {$C$};
+  \node[keyblue!80!black, font=\footnotesize, anchor=south east] at (-0.42,2.3) {cap $S$};
+  \node[exteal!80!black, font=\footnotesize, anchor=west] at (0.6,2.2) {disk $z=\sqrt3$};
+  \node[amber!90!black, font=\footnotesize, anchor=north] at (0.45,-0.05) {disk $z=0$};
+  \node[font=\scriptsize, black!60, anchor=west] at (1.02,0.75) {$x=1$};
+  \node[font=\scriptsize, black!60] at (-1.72,1.5) {$\rho=2$};
+  \node[font=\sffamily\small] at (0,-1.05) {(b) cross section $y=0$};
+\end{scope}
+\end{tikzpicture}

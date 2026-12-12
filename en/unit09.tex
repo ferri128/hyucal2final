@@ -1,0 +1,121 @@
+%% ======================================================================
+% Unit 9  §13.5  Curl and Divergence
+%% ======================================================================
+\unit{§13.5}{Curl and Divergence}{Curl and Divergence {\normalfont(§13.5)}}{}{§13.5\quad Curl and Divergence}
+
+\section{Key Concepts}
+
+\begin{defbox}{The Del Operator}
+\[
+\nabla=\mathbf{i}\frac{\partial}{\partial x}+\mathbf{j}\frac{\partial}{\partial y}+\mathbf{k}\frac{\partial}{\partial z}.
+\]
+
+\end{defbox}
+\begin{defbox}{Curl}
+The curl of $\mathbf{F}=\langle P,Q,R\rangle$ is a \textbf{vector field}. Write $\partial_x=\partial/\partial x$, and similarly for the other derivatives.
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\operatorname{curl}\mathbf{F}&=\nabla\times\mathbf{F}=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ \partial_x&\partial_y&\partial_z\\P&Q&R\end{vmatrix} \\
+  &=(R_y-Q_z)\mathbf{i}+(P_z-R_x)\mathbf{j}+(Q_x-P_y)\mathbf{k}.
+\end{aligned}
+$
+\end{keyformula}
+
+If $f$ has continuous second partial derivatives, then $\operatorname{curl}(\nabla f)=\mathbf{0}$. A field with $\operatorname{curl}\mathbf{F}=\mathbf{0}$ is \textbf{irrotational}.
+
+\textbf{Conservative field test.} On an open, simply connected domain in $\mathbb{R}^3$, including all of $\mathbb{R}^3$, a $C^1$ field is conservative if and only if its curl vanishes everywhere.
+
+\end{defbox}
+\begin{defbox}{Divergence}
+The divergence is a \textbf{scalar field}.
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\operatorname{div} \mathbf{F} &= \nabla \cdot \mathbf{F} \\
+  &= \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}
+\end{aligned}
+$
+\end{keyformula}
+
+If the components of $\mathbf{F}$ have continuous second partial derivatives, then $\operatorname{div}(\operatorname{curl}\mathbf{F})=0$. A velocity field with $\operatorname{div}\mathbf{F}=0$ describes incompressible flow.
+
+\end{defbox}
+\begin{defbox}{Laplace Operator}
+\[
+\begin{aligned}
+\nabla^2 f &= \operatorname{div}(\nabla f) \\
+  &= \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}
+\end{aligned}
+\]
+
+\end{defbox}
+\begin{thmbox}{Vector Forms of Green's Theorem}
+For a planar field $\mathbf{F}=\langle P,Q\rangle$, use $\langle P,Q,0\rangle$ to compute the curl. With $C=\partial D$ positively oriented and $\mathbf{n}$ the outward unit normal, the tangential and normal forms are
+\[
+\begin{aligned}
+\oint_C\mathbf{F}\cdot d\mathbf{r}&=\iint_D(\operatorname{curl}\mathbf{F})\cdot\mathbf{k}\,dA, \\
+\oint_C\mathbf{F}\cdot\mathbf{n}\,ds&=\iint_D\operatorname{div}\mathbf{F}\,dA.
+\end{aligned}
+\]
+
+\end{thmbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-curl-div}
+\end{adjustbox}
+\caption{Rotation, source, sink. (a) $(-y,x)$: $\operatorname{div}=0$, $(\operatorname{curl})_z=2$; a small paddle wheel spins counterclockwise. (b) $(x,y)$: $\operatorname{div}=2>0$, $\operatorname{curl}=\mathbf{0}$; net flow leaves every small circle (source). (c) $(-x,-y)$: $\operatorname{div}=-2<0$, $\operatorname{curl}=\mathbf{0}$; net flow enters (sink).}
+\label{fig:en:fig-curl-div}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{Worked Examples}
+
+\begin{example}{Using Curl to Test for a Conservative Field}
+Show that $\mathbf{F}(x, y, z) = y^2 z^3 \mathbf{i} + 2xyz^3 \mathbf{j} + 3xy^2 z^2 \mathbf{k}$ is conservative and find a potential $f$.
+
+\end{example}
+\solution
+\[
+\begin{aligned}
+\operatorname{curl}\mathbf{F} &=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\\partial_x&\partial_y&\partial_z\\y^2z^3&2xyz^3&3xy^2z^2\end{vmatrix} \\
+  &=(6xyz^2-6xyz^2)\mathbf{i}-(3y^2z^2-3y^2z^2)\mathbf{j} \\
+  &\quad +(2yz^3-2yz^3)\mathbf{k}=\mathbf{0}.
+\end{aligned}
+\]
+
+The domain is all of $\mathbb{R}^3$ and $\operatorname{curl} \mathbf{F} = \mathbf{0}$, so the field is conservative.
+
+Integrate the first component and compare the other two partial derivatives.
+\[
+\begin{aligned}
+f_x&=y^2z^3,\qquad f=xy^2z^3+g(y,z), \\
+f_y&=2xyz^3+g_y=2xyz^3,\qquad g_y=0,\quad g(y,z)=h(z), \\
+f_z&=3xy^2z^2+h'(z)=3xy^2z^2,\qquad h'(z)=0, \\
+f(x,y,z)&= \boxed{xy^2z^3+K}.
+\end{aligned}
+\]
+
+\begin{example}{Can This Field Be a Curl?}
+For $\mathbf{F}(x,y,z)=xz\mathbf{i}+xyz\mathbf{j}-y^2\mathbf{k}$, compute $\operatorname{div}\mathbf{F}$. Show that no twice continuously differentiable field $\mathbf{G}$ can satisfy $\mathbf{F}=\operatorname{curl}\mathbf{G}$.
+
+\end{example}
+\solution
+\[
+\begin{aligned}
+\operatorname{div} \mathbf{F} &= \frac{\partial}{\partial x}(xz) + \frac{\partial}{\partial y}(xyz) + \frac{\partial}{\partial z}(-y^2) \\
+  &= \boxed{z(1+x)} \not\equiv 0
+\end{aligned}
+\]
+
+If $\mathbf{F} = \operatorname{curl} \mathbf{G}$, then $\operatorname{div} \mathbf{F} = \operatorname{div}(\operatorname{curl} \mathbf{G}) = 0$, a contradiction. Thus no such $\mathbf{G}$ exists.
+
+\section[Think Further — Are curl and divergence independent?]{Think Further}
+\begin{thinkbox}{Are curl and divergence independent?}
+
+In the plane, $\mathbf{F}=(-y,x)$ has zero divergence and a curl with $z$-component 2. The field $\mathbf{G}=(x,y)$ has divergence 2 and zero curl. On the unit circle, the first field is tangent and the second points outward. In Example 2, $z(1+x)$ vanishes at some points but equals 1 at $(0,0,1)$, so it is not identically zero.
+
+\end{thinkbox}

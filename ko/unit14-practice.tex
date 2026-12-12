@@ -1,0 +1,56 @@
+%% Practice problems
+\unit{자가 점검}{자가 점검 문제와 풀이}{자가 점검 문제와 풀이}{}{자가 점검 문제와 풀이}
+
+먼저 풀이에 쓸 좌표계나 정리를 적어 보자. 방향이 주어진 경우에는 방향을 바꾸면 답이 어떻게 달라질지 예상해 보자.
+
+\begin{problemlist}
+\item $x^2+y^2\le 4y$인 원판을 극좌표로 나타내고 넓이를 구하라.
+\item $x^2+y^2+z^2\le4$이고 $z\ge\sqrt{x^2+y^2}$인 입체의 부피를 구하라.
+\item $\mathbf{F}=(2xy,x^2+2y)$가 $(0,0)$에서 $(2,1)$까지 매끄러운 경로를 따라 한 일을 구하라.
+\item $\mathbf{F}=(-y,x)$에 대해 반지름 2인 원점 중심의 원을 시계 방향으로 한 바퀴 돌 때 순환과 원의 바깥쪽 유량을 각각 구하라.
+\item $z=4-x^2-y^2$ 중 $z\ge0$인 곡면을 위쪽으로 통과하는 $\mathbf{F}=(x,y,z)$의 유량을 구하라.
+\end{problemlist}
+
+\clearpage
+\section{정답과 풀이}
+
+\practicesol{1}{원판의 넓이}
+$r^2\le4r\sin\theta$에서 $0\le\theta\le\pi$, $0\le r\le4\sin\theta$를 얻는다. 따라서 넓이는 다음과 같다.
+\[
+\begin{aligned}
+A &= \frac{1}{2}\int_0^\pi(4\sin\theta)^2\,d\theta \\
+  &= 8\int_0^\pi\sin^2\theta\,d\theta = \boxed{4\pi}
+\end{aligned}
+\]
+
+중심이 $(0,2)$이고 반지름이 2인 원판이라는 점으로도 확인할 수 있다.
+
+\practicesol{2}{원뿔 위쪽 입체의 부피}
+구의 중심이 원점이므로 $0\le\rho\le2$이고, 원뿔 위쪽에서 $0\le\phi\le\pi/4$이다.
+\[
+\begin{aligned}
+V &= 2\pi\int_0^{\pi/4}\sin\phi\,d\phi\int_0^2\rho^2\,d\rho \\
+  &= 2\pi\left(1-\frac{1}{\sqrt{2}}\right)\frac{8}{3} \\
+  &= \boxed{\frac{16\pi}{3}\left(1-\frac{1}{\sqrt{2}}\right)}
+\end{aligned}
+\]
+
+\practicesol{3}{보존장에서의 일}
+$f_x=2xy$에서 $f=x^2y+g(y)$를 얻는다. 두 번째 성분과 비교하면 $g'(y)=2y$이므로 $f=x^2y+y^2$로 택한다.
+\[
+W=f(2,1)-f(0,0)=4+1= \boxed{5}.
+\]
+
+\practicesol{4}{순환과 바깥 유량}
+그린 정리에 따르면 반시계 방향의 순환은 $(Q_x-P_y)\cdot4\pi=8\pi$이다. 방향을 뒤집으면 시계 방향의 순환은 $\tboxed{-8\pi}$이다. 원 위에서 벡터장은 항상 접선과 평행하므로 바깥 법선 성분과 바깥 유량은 모두 $\tboxed{0}$이다.
+
+\practicesol{5}{포물면을 통과하는 위쪽 유량}
+$z=0$인 밑판을 붙여 곡면을 닫는다. 밑판에서는 $-z=0$이므로 밑판 유량이 0이다. 발산은 3이고 부피는 다음과 같다.
+\[
+V=2\pi\int_0^2(4-r^2)r\,dr=8\pi.
+\]
+
+발산 정리로 구한 위쪽 유량은 $3V=24\pi$이다. 직접 검산하려면 포물면 위에서 $\mathbf{F}\cdot\langle 2x,2y,1\rangle=4+r^2$임을 이용한다.
+\[
+\iint_S\mathbf{F}\cdot d\mathbf{S}=2\pi\int_0^2(4+r^2)r\,dr= \boxed{24\pi}.
+\]

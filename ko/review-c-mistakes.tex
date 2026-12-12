@@ -1,0 +1,64 @@
+%% ======================================================================
+%% C. 자주 하는 실수  (Korean)
+%% ======================================================================
+\letteredunit{C}{시험 대비 \quad|\quad C}{자주 하는 실수}{자주 하는 실수}{자주 하는 실수}
+
+각 행에는 그럴듯하지만 틀린 접근, 올바른 접근, 그 이유를 정리했다. 대괄호 안의 번호는 관련 내용을 다룬 단원이나 예제이다.
+
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\linewidth}{>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X}
+\rowcolor{navy}\thead{\textcolor{white}{$\times$}\ 잘못된 접근} & \thead{\textcolor{white}{$\checkmark$}\ 올바른 접근} & \thead{이유} \\
+\endfirsthead
+\rowcolor{navy}\thead{\textcolor{white}{$\times$}\ 잘못된 접근} & \thead{\textcolor{white}{$\checkmark$}\ 올바른 접근} & \thead{이유} \\
+\endhead
+\mistake{1}{극좌표에서 $r$ 누락}
+$\displaystyle\iint_D f\,dA=\iint f(r\cos\theta,r\sin\theta)\,dr\,d\theta$
+& $\displaystyle\iint_D f\,dA=\iint f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta$
+& 극직사각형의 두 변은 $dr$과 $r\,d\theta$이고 야코비안은 $r$이다. 검산: 반지름 $a$인 원판의 넓이는 $2\pi a$가 아니라 $\pi a^2$이어야 한다. [1.3] \\
+\mistake{2}{구면좌표에서 $\rho^2\sin\phi$ 누락}
+$dV=d\rho\,d\theta\,d\phi$
+& $dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$
+& 세 변은 $d\rho$, $\rho\,d\phi$, $\rho\sin\phi\,d\theta$이다. 검산: 단위구의 부피는 $4\pi/3$인데 인수를 빼면 $2\pi^2$이 나온다. [4] \\
+\mistake{3}{$\theta$와 $\phi$ 혼동}
+$0\le\phi\le2\pi$, \ $z=\rho\sin\phi$, \ 또는 원뿔 $z=r$을 $\theta=\pi/4$로 씀
+& $\phi$는 양의 $z$축에서 재며 $0\le\phi\le\pi$이다. $z=\rho\cos\phi$, $r=\rho\sin\phi$이고 원뿔 $z=r$은 $\phi=\pi/4$이다
+& $\theta$는 $z$축 둘레의 방위각(원기둥좌표와 같음)이다. $\phi$는 반 바퀴면 충분하고 $[0,\pi]$에서 $\sin\phi\ge0$이다. [4.3] \\
+\mistake{4}{$ds$와 $d\mathbf{r}$ 혼동}
+$\int_C f\,ds=\int_a^b f(\mathbf{r}(t))\,dt$, \ 또는 $\int\mathbf{F}\cdot d\mathbf{r}$에 $\|\mathbf{r}'\|$을 곱함
+& $ds=\|\mathbf{r}'(t)\|\,dt$(양의 길이), \ $d\mathbf{r}=\mathbf{r}'(t)\,dt$(벡터)
+& $ds$는 길이라서 방향과 무관하다. $d\mathbf{r}$은 방향을 담고 있어 $C$를 뒤집으면 $\int\mathbf{F}\cdot d\mathbf{r}$의 부호가 바뀐다. [6.3] \\
+\mistake{5}{$dS$와 벡터 넓이 요소 $d\mathbf{S}$ 혼동}
+유량 $=\iint\mathbf{F}\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA$
+& $dS=\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA$, \ $d\mathbf{S}=\mathbf{n}\,dS=(\mathbf{r}_u\times\mathbf{r}_v)\,dA$
+& 단위법선은 $\|\mathbf{r}_u\times\mathbf{r}_v\|$로 나누고 $dS$는 그것을 곱하므로 두 인수가 약분된다. [11.3] \\
+\mistake{6}{회전과 발산 혼동}
+\textquotedblleft$\operatorname{div}\mathbf{F}=0$이므로 $\mathbf{F}$는 보존장이다\textquotedblright
+& 보존장 판정은 $\operatorname{curl}\mathbf{F}=\mathbf{0}$(벡터)로 한다. $\operatorname{div}\mathbf{F}$는 원천·싱크와 발산 정리에 쓰는 스칼라이다
+& $(-y,x)$는 발산이 0이지만 단위원을 따른 순환이 $2\pi$이므로 보존장이 아니다. [9.3] \\
+\mistake{7}{보존장 판정에서 정의역 확인 누락}
+\textquotedblleft$\dfrac{(-y,x)}{x^2+y^2}$에서 $P_y=Q_x$이므로 $\oint_C\mathbf{F}\cdot d\mathbf{r}=0$\textquotedblright
+& 정의역 $\mathbb{R}^2\setminus\{\mathbf{0}\}$은 단순연결이 아니다. 원점을 감싸는 순환은 $2\pi$이다
+& $P_y=Q_x$에서 보존장을 결론 내리려면 열린 단순연결 영역이어야 한다. [8.2, 8.3] \\
+\mistake{8}{그린 정리의 방향 오류}
+시계 방향 곡선에 그린 정리를 그대로 적용하거나, 구멍이 있는 영역의 모든 경계를 반시계로 돎
+& 양의 방향: 영역이 왼쪽(바깥은 반시계, 안쪽은 시계). 시계 방향 곡선이면 $-1$을 곱한다
+& 그린 정리는 양의 방향 경계에 대해 성립한다. 자가 점검 4: 시계 방향 순환은 $-8\pi$이다. [8] \\
+\mistake{9}{외적 순서에 따른 법선 방향 오류}
+바깥 유량을 구하면서 $\mathbf{r}_v\times\mathbf{r}_u$(구면에서는 $\mathbf{r}_\theta\times\mathbf{r}_\phi$)를 사용
+& 한 점에서 법선 방향을 확인한다. 구면에서 $\mathbf{r}_\phi\times\mathbf{r}_\theta$는 바깥쪽, 그래프에서 $\mathbf{r}_x\times\mathbf{r}_y=\langle-g_x,-g_y,1\rangle$은 위쪽이다
+& $\mathbf{r}_v\times\mathbf{r}_u=-(\mathbf{r}_u\times\mathbf{r}_v)$이므로 순서가 바뀌면 유량의 부호가 바뀐다. [10, 11] \\
+\mistake{10}{스토크스 정리에서 경계 방향 오류}
+$S$의 법선은 위쪽인데 $C$를 (위에서 볼 때) 시계 방향으로 돎
+& 오른손 법칙: 위쪽 $\mathbf{n}$ $\Leftrightarrow$ 위에서 볼 때 반시계 방향 $C$
+& 스토크스 정리는 $S$와 양의 방향 경계를 짝짓는다. 반대로 돌면 부호가 바뀐다. [12] \\
+\mistake{11}{열린 곡면에 발산 정리를 바로 적용}
+포물면 $z=4-x^2-y^2$만으로 $\iint_S\mathbf{F}\cdot d\mathbf{S}=\iiint\operatorname{div}\mathbf{F}\,dV$
+& 밑판 $D$를 붙여 닫은 뒤 $\iint_S=\iiint_E\operatorname{div}\mathbf{F}\,dV-\iint_D\mathbf{F}\cdot d\mathbf{S}$($D$에서 바깥 방향)
+& 발산 정리는 입체의 닫힌 경계에서만 성립한다. 뚜껑의 유량은 0일 수도(자가 점검 5) 아닐 수도($-\pi$, 13.3) 있다. [13] \\
+\mistake{12}{특이점 무시}
+\textquotedblleft$\operatorname{div}\dfrac{\mathbf{r}}{\|\mathbf{r}\|^3}=0$이므로 단위구면을 지나는 유량은 $0$\textquotedblright
+& 이 장은 원점에서 정의되지 않으며 유량은 $4\pi$이다. 특이점 주위의 작은 구(또는 원)를 도려낸다
+& 그린, 스토크스, 발산 정리는 영역 전체를 포함하는 열린 집합에서 $C^1$이어야 한다. [8.2, 13] \\
+\bottomrule
+\end{xltabular}}

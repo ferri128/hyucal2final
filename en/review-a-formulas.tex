@@ -1,0 +1,174 @@
+%% ======================================================================
+%% A. Quick Reference Formula Sheet  (English)
+%% ======================================================================
+\letteredunit{A}{Exam review \quad|\quad A}{Quick Reference Formula Sheet}{Quick Reference Formula Sheet}{Quick Reference Formula Sheet}
+
+A compact summary of the formulas in Units 1--13. Every formula here appears, with its hypotheses, in the unit indicated in brackets.
+
+\section*{1\quad Coordinate Systems and Jacobians}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.1}Coordinate systems and Jacobians}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.16\linewidth}>{\RaggedRight\arraybackslash}p{0.38\linewidth}>{\RaggedRight\arraybackslash}X}
+\rowcolor{navy}\thead{System} & \thead{Conversion} & \thead{Area / volume element (Jacobian)} \\
+\rowcolor{softblue}Polar [1] & $x=r\cos\theta,\ y=r\sin\theta$, \newline $r^2=x^2+y^2$, $r\ge0$ & $dA=r\,dr\,d\theta$ \newline $\dfrac{\partial(x,y)}{\partial(r,\theta)}=r$ \\
+Cylindrical [3] & $x=r\cos\theta,\ y=r\sin\theta,\ z=z$ & $dV=r\,dz\,dr\,d\theta$ \newline $\dfrac{\partial(x,y,z)}{\partial(r,\theta,z)}=r$ \\
+\rowcolor{softblue}Spherical [4] & $x=\rho\sin\phi\cos\theta$, $y=\rho\sin\phi\sin\theta$, \newline $z=\rho\cos\phi$, $\rho^2=x^2+y^2+z^2$ \newline $\rho\ge0,\ 0\le\theta\le2\pi,\ 0\le\phi\le\pi$ & $dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$ \newline $\left|\dfrac{\partial(x,y,z)}{\partial(\rho,\theta,\phi)}\right|=\rho^2\sin\phi$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Useful relations: $r=\rho\sin\phi$ (distance to the $z$-axis), $z=\rho\cos\phi$; the cone $z=\sqrt{x^2+y^2}$ is $\phi=\pi/4$; the sphere $x^2+y^2+z^2=a^2$ is $\rho=a$; the sphere $x^2+y^2+z^2=2az$ is $\rho=2a\cos\phi$; the circle $x^2+y^2=2ax$ is $r=2a\cos\theta$.
+
+\section*{2\quad Double and Triple Integrals}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.2}Double and triple integrals}
+
+\begin{keyformula}
+$\displaystyle
+\iint_D f\,dA=\int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta,
+\qquad A(D)=\int_\alpha^\beta \frac12[h(\theta)]^2\,d\theta
+$
+\end{keyformula}
+
+\begin{keyformula}
+$\displaystyle
+\iiint_E f\,dV=\iint_D\left[\int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z)\,dz\right]dA
+\qquad\text{(Type 1; Types 2, 3 analogous)}
+$
+\end{keyformula}
+
+\begin{itemize}
+\item Area $A(D)=\iint_D 1\,dA$, \ volume $V(E)=\iiint_E 1\,dV$, \ mass $m=\iiint_E \delta\,dV$. [1, 2, 3]
+\item Iterated limits: innermost may depend on two variables, middle on one, outermost constant. [2]
+\item Spherical wedge: $\displaystyle\iiint_E f\,dV=\int_c^d\int_\alpha^\beta\int_a^b \widetilde f(\rho,\theta,\phi)\,\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$. [4]
+\end{itemize}
+
+\section*{3\quad Gradient, Curl, Divergence}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.3}Gradient, curl, divergence}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.17\linewidth}>{\centering\arraybackslash}X>{\RaggedRight\arraybackslash}p{0.2\linewidth}}
+\rowcolor{navy}\thead{Operator} & \thead{Formula ($\mathbf{F}=\langle P,Q,R\rangle$)} & \thead{Type of result} \\
+\rowcolor{softblue}Gradient [5] & $\nabla f=f_x\mathbf{i}+f_y\mathbf{j}+f_z\mathbf{k}$ & vector field \\
+Curl [9] & $\nabla\times\mathbf{F}=(R_y-Q_z)\mathbf{i}+(P_z-R_x)\mathbf{j}+(Q_x-P_y)\mathbf{k}$ & vector field \\
+\rowcolor{softblue}Divergence [9] & $\nabla\cdot\mathbf{F}=P_x+Q_y+R_z$ & scalar field \\
+Laplacian [9] & $\nabla^2 f=\operatorname{div}(\nabla f)=f_{xx}+f_{yy}+f_{zz}$ & scalar field \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Identities (for $C^2$ functions and fields): \ $\operatorname{curl}(\nabla f)=\mathbf{0}$, \quad $\operatorname{div}(\operatorname{curl}\mathbf{F})=0$.
+
+Planar field: $\operatorname{curl}\langle P,Q,0\rangle=(Q_x-P_y)\mathbf{k}$.
+
+\section*{4\quad Line Integrals}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.4}Line integrals}
+
+For $C$: $\mathbf{r}(t)$, $a\le t\le b$: \quad $ds=\|\mathbf{r}'(t)\|\,dt$ (a length), \quad $d\mathbf{r}=\mathbf{r}'(t)\,dt$ (a directed displacement). [6]
+
+\begin{keyformula}
+$\displaystyle
+\begin{gathered}
+\int_C f\,ds=\int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt
+\\[6pt]
+\int_C\mathbf{F}\cdot d\mathbf{r}=\int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt=\int_C P\,dx+Q\,dy+R\,dz
+\end{gathered}
+$
+\end{keyformula}
+
+\begin{itemize}
+\item Reversing direction: $\int_{-C} f\,ds=\int_C f\,ds$, but $\int_{-C}\mathbf{F}\cdot d\mathbf{r}=-\int_C\mathbf{F}\cdot d\mathbf{r}$. [6]
+\item Segment from $\mathbf{r}_0$ to $\mathbf{r}_1$: $\mathbf{r}(t)=(1-t)\mathbf{r}_0+t\mathbf{r}_1$, $0\le t\le1$. [6]
+\item Work $=\int_C\mathbf{F}\cdot\mathbf{T}\,ds$; outward flux across a planar closed curve $=\oint_C\mathbf{F}\cdot\mathbf{n}\,ds=\oint_C(P\,dy-Q\,dx)$. [6, 8]
+\end{itemize}
+
+\section*{5\quad Conservative Fields and Potentials}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.5}Conservative fields and potentials}
+
+\begin{keyformula}
+$\displaystyle
+\int_C\nabla f\cdot d\mathbf{r}=f(\mathbf{r}(b))-f(\mathbf{r}(a))
+\qquad\Longrightarrow\qquad \oint_C\nabla f\cdot d\mathbf{r}=0
+$
+\end{keyformula}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.18\linewidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X}
+\rowcolor{navy}\thead{} & \thead{Necessary condition (always)} & \thead{Sufficient when} \\
+\rowcolor{softblue}In $\mathbb{R}^2$ [7] & $P_y=Q_x$ & $D$ open and simply connected, $\mathbf{F}\in C^1$ \\
+In $\mathbb{R}^3$ [9] & $\operatorname{curl}\mathbf{F}=\mathbf{0}$ & $D$ open and simply connected, $\mathbf{F}\in C^1$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Finding a potential} [7, 9]. (1) Integrate $f_x=P$ in $x$: $f=\int P\,dx+g(y,z)$. (2) Differentiate in $y$, compare with $Q$, solve for $g_y$; integrate: $g=\dots+h(z)$. (3) Differentiate in $z$, compare with $R$, find $h'(z)$. (4) Check: $\nabla f=\mathbf{F}$. \ Physics: $\mathbf{F}=-\nabla U$, so work $=U(A)-U(B)$.
+
+\section*{6\quad Green's Theorem}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.6}Green's theorem}
+
+$C=\partial D$ positively oriented (region on the left), piecewise smooth, simple closed; $P,Q\in C^1$ on an open set containing $D$. [8, 9]
+
+\begin{keyformula}
+$\displaystyle
+\oint_C P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA,
+\qquad
+\oint_C\mathbf{F}\cdot\mathbf{n}\,ds=\iint_D\operatorname{div}\mathbf{F}\,dA
+$
+\end{keyformula}
+
+Area: $A(D)=\oint_C x\,dy=-\oint_C y\,dx=\frac12\oint_C(x\,dy-y\,dx)$. \ With holes: outer boundary counterclockwise, inner boundaries clockwise.
+
+\section*{7\quad Parametric Surfaces and Surface Area}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.7}Parametric surfaces and surface area}
+
+\begin{keyformula}
+$\displaystyle
+\begin{gathered}
+A(S)=\iint_D\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA,
+\\[6pt]
+\text{graph } z=g(x,y):\ A(S)=\iint_D\sqrt{1+g_x^2+g_y^2}\,dA
+\end{gathered}
+$
+\end{keyformula}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.2\linewidth}>{\centering\arraybackslash}X>{\centering\arraybackslash}p{0.27\linewidth}}
+\rowcolor{navy}\thead{Surface} & \thead{Parametrization} & \thead{$\mathbf{r}_u\times\mathbf{r}_v$ (direction), magnitude} \\
+\rowcolor{softblue}Sphere $\rho=a$ & $\langle a\sin\phi\cos\theta,a\sin\phi\sin\theta,a\cos\phi\rangle$ & $\mathbf{r}_\phi\times\mathbf{r}_\theta$ outward, \ $a^2\sin\phi$ \\
+Cylinder $r=a$ & $\langle a\cos\theta,a\sin\theta,z\rangle$ & $\mathbf{r}_\theta\times\mathbf{r}_z$ outward, \ $a$ \\
+\rowcolor{softblue}Graph $z=g(x,y)$ & $\langle x,y,g(x,y)\rangle$ & $\langle-g_x,-g_y,1\rangle$ upward, \ $\sqrt{1+g_x^2+g_y^2}$ \\
+Plane & $\mathbf{r}_0+u\mathbf{a}+v\mathbf{b}$ & $\mathbf{a}\times\mathbf{b}$, \ $\|\mathbf{a}\times\mathbf{b}\|$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{8\quad Surface Integrals and Flux}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.8}Surface integrals and flux}
+
+\begin{keyformula}
+$\displaystyle
+\begin{gathered}
+\iint_S f\,dS=\iint_D f(\mathbf{r}(u,v))\,\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA
+\\[6pt]
+\iint_S\mathbf{F}\cdot d\mathbf{S}=\iint_S\mathbf{F}\cdot\mathbf{n}\,dS=\iint_D\mathbf{F}(\mathbf{r}(u,v))\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,dA
+\end{gathered}
+$
+\end{keyformula}
+
+Upward graph $z=g(x,y)$: \ $\displaystyle\iint_S\mathbf{F}\cdot d\mathbf{S}=\iint_D(-Pg_x-Qg_y+R)\,dA$ \ (evaluate $P,Q,R$ at $z=g(x,y)$; no square root). Downward: multiply by $-1$. [11]
+
+\section*{9\quad Stokes' Theorem and the Divergence Theorem}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{A.9}Stokes' theorem and the divergence theorem}
+
+\begin{keyformula}
+$\displaystyle
+\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}
+\qquad\qquad
+\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}=\iiint_E\operatorname{div}\mathbf{F}\,dV
+$
+\end{keyformula}
+
+\begin{itemize}
+\item \textbf{Stokes} [12]: $S$ oriented, piecewise smooth; $\partial S$ oriented by the right-hand rule; $\mathbf{F}\in C^1$ on an open set containing $S$. Surfaces with the same oriented boundary have the same curl flux.
+\item \textbf{Divergence} [13]: $E$ bounded solid, $\partial E$ closed, piecewise smooth, oriented \emph{outward}; $\mathbf{F}\in C^1$ on an open set containing $E$. $\operatorname{div}\mathbf{F}>0$: source; $<0$: sink.
+\end{itemize}

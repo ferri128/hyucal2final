@@ -1,0 +1,56 @@
+%% Practice problems
+\unit{Self-check}{Practice Problems and Solutions}{Practice Problems and Solutions}{}{Practice Problems and Solutions}
+
+Choose a coordinate system or theorem before computing. When an orientation is specified, predict how reversing it will affect the result.
+
+\begin{problemlist}
+\item Describe the disk $x^2+y^2\le 4y$ in polar coordinates and find its area.
+\item Find the volume of the solid satisfying $x^2+y^2+z^2\le4$ and $z\ge\sqrt{x^2+y^2}$.
+\item Find the work done by $\mathbf{F}=(2xy,x^2+2y)$ along any smooth path from $(0,0)$ to $(2,1)$.
+\item For $\mathbf{F}=(-y,x)$, find the circulation for one clockwise trip around the circle of radius 2 centered at the origin. Also find the outward flux across the circle.
+\item Find the upward flux of $\mathbf{F}=(x,y,z)$ through the part of $z=4-x^2-y^2$ with $z\ge0$.
+\end{problemlist}
+
+\clearpage
+\section{Solutions}
+
+\practicesol{1}{Area of a Disk}
+The inequality $r^2\le4r\sin\theta$ gives $0\le\theta\le\pi$ and $0\le r\le4\sin\theta$. Thus
+\[
+\begin{aligned}
+A &= \frac{1}{2}\int_0^\pi(4\sin\theta)^2\,d\theta \\
+  &= 8\int_0^\pi\sin^2\theta\,d\theta = \boxed{4\pi}
+\end{aligned}
+\]
+
+As a check, the disk has center $(0,2)$ and radius 2.
+
+\practicesol{2}{Volume above a Cone}
+The sphere is centered at the origin, so $0\le\rho\le2$. Above the cone, $0\le\phi\le\pi/4$.
+\[
+\begin{aligned}
+V &= 2\pi\int_0^{\pi/4}\sin\phi\,d\phi\int_0^2\rho^2\,d\rho \\
+  &= 2\pi\left(1-\frac{1}{\sqrt{2}}\right)\frac{8}{3} \\
+  &= \boxed{\frac{16\pi}{3}\left(1-\frac{1}{\sqrt{2}}\right)}
+\end{aligned}
+\]
+
+\practicesol{3}{Work in a Conservative Field}
+From $f_x=2xy$ we obtain $f=x^2y+g(y)$. Comparing the second component gives $g'(y)=2y$, so choose $f=x^2y+y^2$.
+\[
+W=f(2,1)-f(0,0)=4+1= \boxed{5}.
+\]
+
+\practicesol{4}{Circulation and Outward Flux}
+Green's theorem gives counterclockwise circulation $(Q_x-P_y)\cdot4\pi=8\pi$. Reversing direction gives clockwise circulation $\tboxed{-8\pi}$. The field is tangent everywhere on the circle, so its outward normal component and hence the outward flux are both $\tboxed{0}$.
+
+\practicesol{5}{Upward Flux through a Paraboloid}
+Close the surface with the base at $z=0$. Its flux is zero because $-z=0$ there. The divergence is 3, and the volume is
+\[
+V=2\pi\int_0^2(4-r^2)r\,dr=8\pi.
+\]
+
+The divergence theorem gives upward flux $3V=24\pi$. To check directly, use $\mathbf{F}\cdot\langle 2x,2y,1\rangle=4+r^2$ on the paraboloid.
+\[
+\iint_S\mathbf{F}\cdot d\mathbf{S}=2\pi\int_0^2(4+r^2)r\,dr= \boxed{24\pi}.
+\]

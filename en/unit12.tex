@@ -1,0 +1,94 @@
+%% ======================================================================
+% Unit 12  §13.8  Stokes' Theorem
+%% ======================================================================
+\unit{§13.8}{Stokes' Theorem}{Stokes' Theorem {\normalfont(§13.8)}}{}{§13.8\quad Stokes' Theorem}
+
+\section{Key Concepts}
+
+\begin{thmbox}{Stokes' Theorem}
+\hyp Let $S$ be an oriented, piecewise smooth surface with positively oriented boundary $C=\partial S$. Suppose $\mathbf{F}$ has continuous first partial derivatives on an open set containing the surface. Then
+
+\conc
+\[
+\oint_C\mathbf{F}\cdot d\mathbf{r}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}.
+\]
+
+\textbf{Right-hand rule.} Walk along the boundary with your head pointing in the direction of $\mathbf{n}$. The positive direction keeps the surface on your left.
+
+For a region in the $xy$-plane with $\mathbf{n}=\mathbf{k}$, Stokes' theorem reduces to the tangential form of Green's theorem.
+
+\end{thmbox}
+\begin{thmbox}{Surfaces with the Same Oriented Boundary}
+\hyp If $S_1$ and $S_2$ induce the same orientation on their common boundary $C$ and the hypotheses hold for both surfaces, then
+
+\conc
+\[
+\begin{aligned}
+\iint_{S_1}(\nabla\times\mathbf{F})\cdot d\mathbf{S} &= \oint_C\mathbf{F}\cdot d\mathbf{r} \\
+  &= \iint_{S_2}(\nabla\times\mathbf{F})\cdot d\mathbf{S}
+\end{aligned}
+\]
+
+\end{thmbox}
+\begin{defbox}{Circulation}
+For a fluid velocity field $\mathbf{v}$, the circulation around a closed curve is $\oint_C\mathbf{v}\cdot d\mathbf{r}$. At $P_0$, the normal component $(\nabla\times\mathbf{v})(P_0)\cdot\mathbf{n}(P_0)$ is the limiting circulation per unit area as a small loop shrinks to the point in the tangent plane.
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-stokes}
+\end{adjustbox}
+\caption{(a) Right-hand rule: with the thumb along $\mathbf{n}$, the fingers curl in the positive direction of $C=\partial S$; walking that way with your head along $\mathbf{n}$, the surface is on your left. (b) Example 12.2: the spherical cap and the disk at $z=\sqrt3$ share the oriented boundary $C$, so they have the same curl flux. The disk at $z=0$ has a different boundary.}
+\label{fig:en:fig-stokes}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{Worked Examples}
+
+\begin{example}{Converting a Line Integral to a Surface Integral}
+Let $\mathbf{F}(x, y, z) = -y^2\mathbf{i} + x\mathbf{j} + z^2\mathbf{k}$. The curve $C$ is the intersection of the plane $y + z = 2$ and the cylinder $x^2 + y^2 = 1$, oriented counterclockwise as viewed from above. Evaluate $\int_C \mathbf{F} \cdot d\mathbf{r}$.
+
+\end{example}
+\solution
+
+We have $\operatorname{curl} \mathbf{F} = (1 + 2y)\mathbf{k}$. Choose the upward-oriented elliptical region $S$ in the plane $z = 2 - y$ bounded by $C$. Its projection $D$ is the unit disk $x^2 + y^2 \le 1$.
+
+The upward vector area element is $d\mathbf{S}=\langle 0,1,1\rangle\,dA$. Taking the dot product leaves only the vertical component of the curl.
+\[
+\begin{aligned}
+\int_C \mathbf{F} \cdot d\mathbf{r} &= \iint_S \operatorname{curl} \mathbf{F} \cdot d\mathbf{S} \\
+  &= \iint_D (1 + 2y) \, dA \\
+  &= \int_0^{2\pi} \int_0^1 (1 + 2r\sin\theta) \, r \, dr \, d\theta \\
+  &= \int_0^{2\pi} \left( \frac{1}{2} + \frac{2}{3}\sin\theta \right) d\theta = \boxed{\pi}
+\end{aligned}
+\]
+
+\begin{example}{Converting a Surface Integral to a Line Integral}
+Let $\mathbf{F}(x, y, z) = xz\mathbf{i} + yz\mathbf{j} + xy\mathbf{k}$. The upward-oriented surface $S$ is the part of the sphere $x^2 + y^2 + z^2 = 4$ inside the cylinder $x^2 + y^2 = 1$ and above the $xy$-plane. Evaluate $\iint_S \operatorname{curl} \mathbf{F} \cdot d\mathbf{S}$.
+
+\end{example}
+\solution
+
+The boundary $C$ is the circle $x^2 + y^2 = 1, \; z = \sqrt{3}$. Parametrize it counterclockwise as viewed from above by $\mathbf{r}(t) = \cos t\mathbf{i} + \sin t\mathbf{j} + \sqrt{3}\mathbf{k} \; (0 \le t \le 2\pi)$.
+
+Differentiate the parametrization and evaluate the field on the circle.
+\[
+\begin{aligned}
+\mathbf{r}'(t)&=-\sin t\,\mathbf{i}+\cos t\,\mathbf{j}, \\
+\mathbf{F}(\mathbf{r}(t))&=\sqrt{3}\cos t\,\mathbf{i}+\sqrt{3}\sin t\,\mathbf{j}+\cos t\sin t\,\mathbf{k}.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\iint_S \operatorname{curl} \mathbf{F} \cdot d\mathbf{S} &= \int_C \mathbf{F} \cdot d\mathbf{r} \\
+  &= \int_0^{2\pi} (-\sqrt{3}\cos t\sin t + \sqrt{3}\sin t\cos t) \, dt = \boxed{0}
+\end{aligned}
+\]
+
+\section[Think Further — Can we replace a spherical cap with a disk?]{Think Further}
+\begin{thinkbox}{Can we replace a spherical cap with a disk?}
+
+In Example 2, the disk at $z=\sqrt{3}$ has the same oriented boundary. The field $\mathbf{F}$ is smooth and $(\nabla\times\mathbf{F})_z=\partial_x(yz)-\partial_y(xz)=0$, so the answer is immediately zero. The disk at $z=0$ has the wrong boundary height. For a general field $\mathbf{F}$, flux through two surfaces with the same boundary can differ.
+
+\end{thinkbox}

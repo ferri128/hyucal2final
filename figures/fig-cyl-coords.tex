@@ -1,0 +1,52 @@
+% Cylindrical coordinates (r, theta, z) and the volume element
+\begin{tikzpicture}[x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=1.35, font=\small]
+\begin{scope}
+  \def\R{1.8}\def\T{50}\def\H{1.7}
+  % faint cylinder r = R
+  \draw[black!22] plot[domain=0:360, samples=73] ({\R*cos(\x)},{\R*sin(\x)},0);
+  \draw[black!22] plot[domain=0:360, samples=73] ({\R*cos(\x)},{\R*sin(\x)},2.4);
+  \draw[black!22] ({\R*cos(118.8)},{\R*sin(118.8)},0) -- ({\R*cos(118.8)},{\R*sin(118.8)},2.4);
+  \draw[black!22] ({\R*cos(298.8)},{\R*sin(298.8)},0) -- ({\R*cos(298.8)},{\R*sin(298.8)},2.4);
+  \draw[axis] (0,0,0) -- (2.6,0,0) node[below left=-2pt] {$x$};
+  \draw[axis] (0,0,0) -- (0,2.7,0) node[right] {$y$};
+  \draw[axis] (0,0,0) -- (0,0,2.9) node[above] {$z$};
+  \coordinate (Q) at ({\R*cos(\T)},{\R*sin(\T)},0);
+  \coordinate (P) at ({\R*cos(\T)},{\R*sin(\T)},\H);
+  \draw[navy, line width=1.1pt] (0,0,0) -- node[above=0pt, pos=0.62] {$r$} (Q);
+  \draw[exteal, line width=1.1pt] (Q) -- node[right] {$z$} (P);
+  \draw[hidden] (0,0,\H) -- (P);
+  \fill[navy] (P) circle (1.4pt) node[above right=-1pt] {$P(r,\theta,z)$};
+  \fill[black] (Q) circle (1pt) node[below=1pt, font=\footnotesize] {$(x,y,0)$};
+  \draw[keyblue, line width=0.9pt, -{Stealth[length=2mm]}] plot[domain=0:\T, samples=20] ({0.7*cos(\x)},{0.7*sin(\x)},0);
+  \node[keyblue] at ({0.95*cos(22)},{0.95*sin(22)},0) {$\theta$};
+  \node[black!55, font=\footnotesize] at (0,2.45,2.45) {$r=\text{const}$};
+  \node[font=\sffamily\small] at (1.2,1.2,-1.05) {(a)};
+\end{scope}
+% (b) volume element
+\begin{scope}[shift={(0,4.3,0)}]
+  \def\ra{1.5}\def\rb{2.2}\def\ta{25}\def\tb{55}\def\za{0.9}\def\zb{1.6}
+  \draw[axis] (0,0,0) -- (2.6,0,0) node[below left=-2pt] {$x$};
+  \draw[axis] (0,0,0) -- (0,2.6,0) node[right] {$y$};
+  \draw[axis] (0,0,0) -- (0,0,2.6) node[above] {$z$};
+  \draw[black!30] (0,0,0) -- ({\ra*cos(\ta)},{\ra*sin(\ta)},0);
+  \draw[black!30] (0,0,0) -- ({\ra*cos(\tb)},{\ra*sin(\tb)},0);
+  % shadow of the element
+  \fill[black!6] plot[domain=\ta:\tb, samples=20] ({\ra*cos(\x)},{\ra*sin(\x)},0) -- plot[domain=\tb:\ta, samples=20] ({\rb*cos(\x)},{\rb*sin(\x)},0) -- cycle;
+  % element: top and bottom faces
+  \foreach \zz in {\za,\zb} {
+    \filldraw[fill=keyblue!20, draw=keyblue, line width=0.7pt]
+      plot[domain=\ta:\tb, samples=20] ({\ra*cos(\x)},{\ra*sin(\x)},\zz) --
+      plot[domain=\tb:\ta, samples=20] ({\rb*cos(\x)},{\rb*sin(\x)},\zz) -- cycle;}
+  \foreach \rr/\tt in {\ra/\ta,\rb/\ta,\rb/\tb,\ra/\tb}
+    \draw[keyblue, line width=0.7pt] ({\rr*cos(\tt)},{\rr*sin(\tt)},\za) -- ({\rr*cos(\tt)},{\rr*sin(\tt)},\zb);
+  \fill[keyblue!20, opacity=0.6] plot[domain=\ta:\tb, samples=20] ({\rb*cos(\x)},{\rb*sin(\x)},\za) -- plot[domain=\tb:\ta, samples=20] ({\rb*cos(\x)},{\rb*sin(\x)},\zb) -- cycle;
+  \draw[keyblue, line width=0.7pt] plot[domain=\ta:\tb, samples=20] ({\rb*cos(\x)},{\rb*sin(\x)},\zb);
+  \node[font=\footnotesize, left=1pt] at ({(\ra+\rb)/2*cos(\ta)},{(\ra+\rb)/2*sin(\ta)},\za) {$dr$};
+  \node[font=\footnotesize, below=2pt] at ({\rb*cos(42)},{\rb*sin(42)},\za) {$r\,d\theta$};
+  \node[font=\footnotesize, right] at ({\rb*cos(\tb)},{\rb*sin(\tb)},{(\za+\zb)/2}) {$dz$};
+  \draw[black!60] plot[domain=\ta:\tb, samples=12] ({0.6*cos(\x)},{0.6*sin(\x)},0);
+  \node[font=\footnotesize] at ({0.85*cos(40)},{0.85*sin(40)},0) {$d\theta$};
+  \node[navy, font=\footnotesize] at (0,1.2,2.2) {$dV=r\,dz\,dr\,d\theta$};
+  \node[font=\sffamily\small] at (1.2,1.2,-1.05) {(b)};
+\end{scope}
+\end{tikzpicture}

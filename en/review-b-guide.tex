@@ -1,0 +1,103 @@
+%% ======================================================================
+%% B. Theorem Selection Guide  (English)
+%% ======================================================================
+\letteredunit{B}{Exam review \quad|\quad B}{Theorem Selection Guide}{Theorem Selection Guide}{Theorem Selection Guide}
+
+Read the problem in this order: \textbf{(1)} what is the integral taken over --- a curve, a surface, or a solid? \textbf{(2)} is the integrand a scalar ($ds$, $dS$, $dV$) or a vector field ($d\mathbf{r}$, $d\mathbf{S}$)? \textbf{(3)} is the curve or surface closed? \textbf{(4)} is the field conservative, or is it a curl? \textbf{(5)} does the field have a singular point inside the region? \textbf{(6)} which orientation is given? The two charts below follow these questions. Question boxes are on the left; each answer box on the right ends the search.
+
+\tikzset{
+  q/.style={draw=amber, fill=softamber, line width=0.8pt, rounded corners=3pt, text width=5.0cm,
+    align=center, inner sep=5pt, font=\small\sffamily},
+  a/.style={draw=exteal, fill=softteal, line width=0.8pt, rounded corners=1pt, text width=8.1cm,
+    align=left, inner sep=5pt, font=\small},
+  s/.style={draw=navy, fill=navy, text=white, rounded corners=8pt, text width=5.0cm, align=center,
+    inner sep=5pt, font=\small\sffamily\bfseries},
+  e/.style={-{Stealth[length=2.4mm]}, line width=0.8pt, navy!80},
+  l/.style={font=\scriptsize\sffamily\bfseries, text=navy, inner sep=1.5pt, above},
+  lv/.style={font=\scriptsize\sffamily\bfseries, text=navy, inner sep=1.5pt, right=1pt},
+}
+
+\subsection*{Chart 1 \quad Integrals over a curve $C$}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{B.1}Chart 1: integrals over a curve}
+
+\begin{adjustbox}{max width=\linewidth, center}
+\begin{tikzpicture}[node distance=5mm]
+  \node[s] (s) at (0,0) {Line integral over a curve $C$};
+  \node[q] (q1) at (0,-1.9) {Scalar $\int_C f\,ds$ \\ or vector $\int_C\mathbf{F}\cdot d\mathbf{r}$?};
+  \node[a, anchor=west] (a1) at (3.95,-1.9) {Parametrize: $\displaystyle\int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt$. \\ Orientation does not matter.};
+  \node[q] (q2) at (0,-3.8) {Is $\mathbf{F}$ conservative? \\ ($P_y=Q_x$ or $\operatorname{curl}\mathbf{F}=\mathbf{0}$ \\ on a simply connected domain)};
+  \node[a, anchor=west] (a2) at (3.95,-3.8) {Find $f$ with $\nabla f=\mathbf{F}$; \ $\int_C\mathbf{F}\cdot d\mathbf{r}=f(B)-f(A)$. \\ Closed $C$: the integral is $0$. \hfill[Unit 7]};
+  \node[q] (q3) at (0,-5.7) {Is $C$ closed?};
+  \node[a, anchor=west] (a3) at (3.95,-5.7) {Parametrize from $A$ to $B$: $\displaystyle\int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt$ \\ (or close $C$ with a segment and subtract it). \hfill[Unit 6]};
+  \node[q] (q4) at (0,-7.6) {Does $C$ lie in a plane \\ or in space?};
+  \node[a, anchor=west] (a4) at (3.95,-7.6) {\textbf{Stokes}: $\oint_C\mathbf{F}\cdot d\mathbf{r}=\iint_S\operatorname{curl}\mathbf{F}\cdot d\mathbf{S}$ for any $S$ with $\partial S=C$; orient $S$ by the right-hand rule. \hfill[Unit 12]};
+  \node[q] (q5) at (0,-9.5) {Is there a singular point \\ of $\mathbf{F}$ inside $C$?};
+  \node[a, anchor=west] (a5) at (3.95,-9.5) {Cut out a small circle $C'$ around it. If $Q_x=P_y$ in between, $\oint_C\mathbf{F}\cdot d\mathbf{r}=\oint_{C'}\mathbf{F}\cdot d\mathbf{r}$ (both counterclockwise). \hfill[Ex.\ 8.2]};
+  \node[a, anchor=north west, text width=14.45cm] (a6) at (-2.85,-10.75) {\textbf{Green}: $\displaystyle\oint_C P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA$ for counterclockwise $C$; \ clockwise: multiply by $-1$. \hfill[Unit 8]};
+  \draw[e] (s) -- (q1);
+  \draw[e] (q1) -- node[l] {$f\,ds$} (a1);
+  \draw[e] (q1) -- node[lv] {$\mathbf{F}\cdot d\mathbf{r}$} (q2);
+  \draw[e] (q2) -- node[l] {yes} (a2);
+  \draw[e] (q2) -- node[lv] {no / not sure} (q3);
+  \draw[e] (q3) -- node[l] {no} (a3);
+  \draw[e] (q3) -- node[lv] {yes} (q4);
+  \draw[e] (q4) -- node[l] {space} (a4);
+  \draw[e] (q4) -- node[lv] {plane} (q5);
+  \draw[e] (q5) -- node[l] {yes} (a5);
+  \draw[e] (q5.south) -- node[lv] {no} (q5.south |- a6.north);
+\end{tikzpicture}
+\end{adjustbox}
+
+\begin{notebox}
+\textbf{Singular points.} Before using Green's theorem, Stokes' theorem, or the divergence theorem, check that $\mathbf{F}$ is $C^1$ on an open set containing the whole region (or surface). Typical trouble: $\dfrac{(-y,x)}{x^2+y^2}$ at the origin (circulation $2\pi$, Example 8.2) and $\dfrac{\mathbf{r}}{\|\mathbf{r}\|^3}$ at the origin (flux $4\pi$, Unit 13).
+\end{notebox}
+
+\subsection*{Chart 2 \quad Integrals over a surface $S$ or a solid $E$}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{B.2}Chart 2: integrals over a surface or a solid}
+
+\begin{adjustbox}{max width=\linewidth, center}
+\begin{tikzpicture}
+  \node[s] (s) at (0,0) {Surface $S$ or solid $E$?};
+  \node[a, anchor=west] (r0) at (3.95,0) {Triple integral $\iiint_E$. Axis symmetry or $x^2+y^2$: cylindrical; spheres, cones, $x^2+y^2+z^2$: spherical. \hfill[Units 2--4]};
+  \node[q] (q1) at (0,-1.9) {Is the integrand a scalar, \\ $f\,dS$?};
+  \node[a, anchor=west] (r1) at (3.95,-1.9) {$\displaystyle\iint_S f\,dS=\iint_D f(\mathbf{r}(u,v))\,\|\mathbf{r}_u\times\mathbf{r}_v\|\,dA$. \\ Orientation does not matter. \hfill[Units 10, 11]};
+  \node[q] (q2) at (0,-3.8) {Is it the flux of a curl, \\ $(\nabla\times\mathbf{F})\cdot d\mathbf{S}$?};
+  \node[a, anchor=west] (r2) at (3.95,-3.8) {\textbf{Stokes}: compute $\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$, or replace $S$ by a simpler surface with the same oriented boundary. \hfill[Unit 12]};
+  \node[q] (q3) at (0,-5.7) {Flux $\iint_S\mathbf{F}\cdot d\mathbf{S}$: \\ is $S$ closed?};
+  \node[q, text width=8.1cm, anchor=west] (r3) at (3.95,-5.7) {Is $\mathbf{F}$ singular somewhere inside $E$?};
+  \node[a, anchor=west] (r3a) at (3.95,-7.15) {\textbf{Divergence theorem}: $\iint_S\mathbf{F}\cdot d\mathbf{S}=\iiint_E\operatorname{div}\mathbf{F}\,dV$ with the outward normal. \hfill[Unit 13]};
+  \node[a, anchor=west] (r3b) at (3.95,-8.65) {Remove a small ball around the singular point; its outward normal (for the remaining solid) points toward that point. \hfill[13.3]};
+  \node[q] (q4) at (0,-10.3) {Is $\operatorname{div}\mathbf{F}$ much simpler \\ than $\mathbf{F}$ itself?};
+  \node[a, anchor=west] (r4) at (3.95,-10.3) {Close $S$ with a cap $D$: \ $\iint_S=\iiint_E\operatorname{div}\mathbf{F}\,dV-\iint_D$ \\ (outward normal on $D$). \hfill[13.3, Practice 5]};
+  \node[a, anchor=north west, text width=14.45cm] (r5) at (-2.85,-11.55) {Direct: $\displaystyle\iint_D\mathbf{F}(\mathbf{r}(u,v))\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,dA$; check that $\mathbf{r}_u\times\mathbf{r}_v$ points the required way (graph, upward: $-Pg_x-Qg_y+R$). \hfill[Unit 11]};
+  \draw[e] (s) -- node[l] {solid} (r0);
+  \draw[e] (s) -- node[lv] {surface} (q1);
+  \draw[e] (q1) -- node[l] {yes} (r1);
+  \draw[e] (q1) -- node[lv] {no} (q2);
+  \draw[e] (q2) -- node[l] {yes} (r2);
+  \draw[e] (q2) -- node[lv] {no, $\mathbf{F}\cdot d\mathbf{S}$} (q3);
+  \draw[e] (q3) -- node[l] {yes} (r3);
+  \draw[e] ([xshift=-2.2cm]r3.south) -- node[lv] {no} ([xshift=-2.2cm]r3a.north);
+  \draw[e] (r3.east) -- ++(0.35,0) |- node[lv, pos=0.25] {yes} (r3b.east);
+  \draw[e] (q3) -- node[lv] {no (open)} (q4);
+  \draw[e] (q4) -- node[l] {yes} (r4);
+  \draw[e] (q4.south) -- node[lv] {no} (q4.south |- r5.north);
+\end{tikzpicture}
+\end{adjustbox}
+
+\subsection*{Orientation checklist}
+\phantomsection\addcontentsline{toc}{section}{\protect\numberline{B.3}Orientation checklist}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.27\linewidth}>{\RaggedRight\arraybackslash}X}
+\rowcolor{navy}\thead{Situation} & \thead{Required orientation and how to check it} \\
+\rowcolor{softblue}Line integral from $A$ to $B$ & The parameter must run from $A$ to $B$. Reversing the curve changes the sign of $\int\mathbf{F}\cdot d\mathbf{r}$ but not of $\int f\,ds$. \\
+Green's theorem & Region on the left: outer boundary counterclockwise, inner boundaries clockwise. \\
+\rowcolor{softblue}Stokes' theorem & Head along $\mathbf{n}$, walk along $C$ with $S$ on your left. Upward $\mathbf{n}$ $\Leftrightarrow$ $C$ counterclockwise seen from above. \\
+Divergence theorem & Outward normal on every piece of $\partial E$ (on a base disk below the solid: $-\mathbf{k}$). \\
+\rowcolor{softblue}Flux with $\mathbf{r}_u\times\mathbf{r}_v$ & Test one convenient point. If the normal points the wrong way, multiply the flux by $-1$. \\
+Graph $z=g(x,y)$ & Upward: $\langle-g_x,-g_y,1\rangle\,dA$; downward: its negative. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+

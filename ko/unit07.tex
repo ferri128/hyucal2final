@@ -1,0 +1,100 @@
+%% ======================================================================
+% Unit 7  §13.3  선적분의 기본정리
+%% ======================================================================
+\unit{§13.3}{선적분의 기본정리}{선적분의 기본정리 {\normalfont(§13.3)}}{The Fundamental Theorem for Line Integrals}{§13.3\quad 선적분의 기본정리}
+
+\section{핵심 개념}
+
+\begin{thmbox}{선적분의 기본정리 {\mdseries\color{navy!65}(Fundamental Theorem for Line Integrals)}}
+\hyp $C$가 $\mathbf{r}(t)$로 매개화된 조각별로 매끄러운 곡선이고 $a\le t\le b$라 하자. 곡선을 따라 $\nabla f$가 연속이면 다음이 성립한다.
+
+\conc
+\[
+\int_C \nabla f \cdot d\mathbf{r} = f(\mathbf{r}(b)) - f(\mathbf{r}(a))
+\]
+
+\end{thmbox}
+\begin{defbox}{경로 독립성 {\mdseries\color{navy!65}(Path Independence)}}
+선적분 $\int_C\mathbf{F}\cdot d\mathbf{r}$의 값이 영역 $D$ 안에서 두 끝점에 의해서만 결정되면 경로에 무관하다고 한다. 이는 영역 안의 모든 닫힌 경로에서 다음 식이 성립하는 것과 동치이다.
+\[
+\oint_C\mathbf{F}\cdot d\mathbf{r}=0.
+\]
+
+$D$가 열린 연결 영역이고 $\mathbf{F}$가 연속이면 경로 독립성은 퍼텐셜 함수 $f$가 존재하여 $\mathbf{F}=\nabla f$인 것과 동치이다.
+
+\end{defbox}
+\begin{thmbox}{평면에서의 보존장 판정법 {\mdseries\color{navy!65}(Test for a Conservative Field in the Plane)}}
+$C^1$ 벡터장 $\mathbf{F}=P\mathbf{i}+Q\mathbf{j}$가 보존적이면 다음 조건을 만족한다.
+\[
+P_y=Q_x,\qquad \frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}.
+\]
+
+열린 단순연결 영역(open, simply connected domain)에서는 역도 성립한다. 이런 영역 안의 모든 닫힌 곡선은 영역을 벗어나지 않고 한 점으로 연속적으로 줄일 수 있다.
+
+\end{thmbox}
+\begin{thmbox}{에너지 보존 법칙 {\mdseries\color{navy!65}(Conservation of Energy)}}
+보존력만 작용한다고 하자. 힘을 $\mathbf{F}=-\nabla U$로 쓸 때 $U$는 퍼텐셜 에너지(potential energy)이고 $K=\tfrac{1}{2}m\|\mathbf{v}\|^2$는 운동 에너지(kinetic energy)이다. 이때 다음이 성립한다.
+\[
+U(A)+K(A)=U(B)+K(B).
+\]
+
+\end{thmbox}
+\Needspace{16\baselineskip}
+\section{대표 예제}
+
+\begin{example}{보존장 판정과 퍼텐셜 함수를 이용한 선적분}
+$\mathbf{F}(x, y) = (3 + 2xy)\mathbf{i} + (x^2 - 3y^2)\mathbf{j}$에 대하여 (a) $\mathbf{F} = \nabla f$인 $f$를 구하고, (b) 곡선 $C\colon \mathbf{r}(t) = e^t\sin t \mathbf{i} + e^t\cos t \mathbf{j} \; (0 \le t \le \pi)$를 따라 $\int_C \mathbf{F} \cdot d\mathbf{r}$를 계산하시오.
+
+\end{example}
+\solution
+
+\solpart{(a)}$P_y = 2x = Q_x$이고 정의역 $\mathbb{R}^2$는 열린 단순연결 영역이므로 $\mathbf{F}$는 보존적이다.
+
+$f_x = 3 + 2xy$를 $x$에 대해 적분하면 $f(x, y) = 3x + x^2 y + g(y)$.
+
+$y$로 미분한 뒤 두 번째 성분과 비교한다.
+\[
+\begin{aligned}
+f_y&=x^2+g'(y)=x^2-3y^2, \\
+g'(y)&=-3y^2,\qquad g(y)=-y^3+K, \\
+f(x,y)&=\boxed{3x+x^2y-y^3+K}.
+\end{aligned}
+\]
+
+\solpart{(b)}시점은 $\mathbf{r}(0)=(0,1)$, 종점은 $\mathbf{r}(\pi)=(0,-e^\pi)$이다. $K=0$으로 놓고 선적분의 기본정리를 적용한다.
+\[
+\begin{aligned}
+\int_C \mathbf{F} \cdot d\mathbf{r} &= f(0, -e^\pi) - f(0, 1) = e^{3\pi} - (-1) \\
+  &= \boxed{e^{3\pi} + 1}
+\end{aligned}
+\]
+
+\begin{example}{3차원 퍼텐셜 함수 구하기}
+$\mathbf{F}(x, y, z) = y^2\mathbf{i} + (2xy + e^{3z})\mathbf{j} + 3ye^{3z}\mathbf{k}$에 대해 $\nabla f = \mathbf{F}$인 $f$를 구하시오.
+
+\end{example}
+\solution
+
+첫 번째 성분을 적분하면 $f_x=y^2\implies f(x,y,z)=xy^2+g(y,z)$이다.
+
+나머지 두 성분을 차례로 편도함수와 비교한다.
+\[
+\begin{aligned}
+f_y&=2xy+g_y(y,z)=2xy+e^{3z}, \\
+g_y(y,z)&=e^{3z},\qquad g(y,z)=ye^{3z}+h(z), \\
+f_z&=3ye^{3z}+h'(z)=3ye^{3z}, \\
+h'(z)&=0,\qquad h(z)=K.
+\end{aligned}
+\]
+
+따라서 $f(x, y, z) = \tboxed{xy^2 + ye^{3z} + K}$.
+
+\section[더 생각해 보기 — 왜 적분상수를 \texorpdfstring{$g(y,z)$}{g(y,z)}로 쓸까?]{더 생각해 보기}
+\begin{thinkbox}{왜 적분상수를 \texorpdfstring{$g(y,z)$}{g(y,z)}로 쓸까?}
+
+$x$로 편미분하면 $y,z$만의 함수는 모두 사라진다. 예제 2에서 처음부터 상수만 더하면 $ye^{3z}$를 놓친다. 마지막에 세 방향으로 다시 미분해 원래 성분이 모두 나오는지 확인한다.
+
+\end{thinkbox}
+\begin{caution}
+수학에서는 $\mathbf{F}=\nabla f$로 두고 물리에서는 $\mathbf{F}=-\nabla U$로 두므로 $f=-U+C$이다. 따라서 힘이 한 일은 $f(B)-f(A)=U(A)-U(B)$이다.
+\end{caution}

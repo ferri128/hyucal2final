@@ -1,0 +1,81 @@
+%% ======================================================================
+% Unit 5  §13.1  Vector Fields
+%% ======================================================================
+\unit{§13.1}{Vector Fields}{Vector Fields {\normalfont(§13.1)}}{}{§13.1\quad Vector Fields}
+
+\section{Key Concepts}
+
+\begin{defbox}{Vector Field}
+A vector field assigns a vector to each point of its domain. In the plane, each point $(x,y)\in D\subseteq\mathbb{R}^2$ is assigned a two-dimensional vector.
+\[
+\mathbf{F}(x,y)=P(x,y)\mathbf{i}+Q(x,y)\mathbf{j}.
+\]
+
+In space, each point $(x,y,z)\in E\subseteq\mathbb{R}^3$ is assigned a three-dimensional vector.
+\[
+\mathbf{F}(x,y,z)=P\mathbf{i}+Q\mathbf{j}+R\mathbf{k}.
+\]
+
+A vector field is continuous if and only if each component function is continuous.
+
+\end{defbox}
+\begin{defbox}{Gradient Vector Field}
+The gradient of a differentiable scalar function $f$ defines a vector field. In three dimensions,
+
+\begin{keyformula}
+$\displaystyle
+\nabla f(x, y, z) = f_x \mathbf{i} + f_y \mathbf{j} + f_z \mathbf{k}
+$
+\end{keyformula}
+
+\end{defbox}
+\begin{defbox}{Conservative Vector Field}
+A field $\mathbf{F}$ is \textbf{conservative} if $\mathbf{F}=\nabla f$ for some scalar function $f$, called a \textbf{potential function} for the field.
+
+For example, the gravitational field below is conservative for $\mathbf{x}\ne\mathbf{0}$. The function on the right is a potential.
+\[
+\mathbf{F}(\mathbf{x})=-\frac{mMG}{\|\mathbf{x}\|^3}\mathbf{x},\qquad f(x,y,z)=\frac{mMG}{\sqrt{x^2+y^2+z^2}}.
+\]
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-fields-rot-rad}
+\end{adjustbox}
+\caption{Two basic planar fields. (a) The rotating field $\mathbf{F}=(-y,x)$ is tangent to circles about the origin. (b) The radial field $\mathbf{G}=(x,y)$ points directly away from the origin. Arrows are drawn at a reduced common scale.}
+\label{fig:en:fig-fields-rot-rad}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{Worked Example}
+
+\begin{figure}[tbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-gradient-contours}
+\end{adjustbox}
+\caption{Level curves $f(x,y)=x^2y-y^3=c$ for $c=0,\pm\tfrac12,\pm1,\pm2$ and gradient vectors (scaled by $\tfrac14$). Each gradient is perpendicular to the level curve through its base point. At $(1,1)$, $\nabla f=\langle2,-2\rangle$ and the tangent direction is $\langle1,1\rangle$.}
+\label{fig:en:fig-gradient-contours}
+\end{figure}
+
+\begin{example}{Finding a Gradient}
+For $f(x, y) = x^2y - y^3$, find $\nabla f$.
+
+\end{example}
+\solution
+\[
+\begin{aligned}
+\nabla f(x, y) &= \frac{\partial f}{\partial x}\mathbf{i} + \frac{\partial f}{\partial y}\mathbf{j} \\
+  &= \boxed{2xy\mathbf{i} + (x^2 - 3y^2)\mathbf{j}}
+\end{aligned}
+\]
+
+Where the gradient is nonzero, it is perpendicular to the level curve. If successive contour values differ by a fixed small amount, closer spacing generally indicates a larger gradient magnitude.
+
+\section[Think Further — Why is the gradient perpendicular to a level curve?]{Think Further}
+\begin{thinkbox}{Why is the gradient perpendicular to a level curve?}
+
+Along a level curve, $f(\mathbf{r}(t))$ is constant. The chain rule gives $\nabla f\cdot\mathbf{r}'(t)=0$. At $(1,1)$ in Example 1, the gradient is $\langle 2,-2\rangle$, so $\langle 1,1\rangle$ is a tangent direction. If the gradient vanishes, this equation alone cannot determine the tangent direction.
+
+\end{thinkbox}

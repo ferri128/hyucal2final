@@ -1,0 +1,35 @@
+% Parameter domain, tangent vectors r_u, r_v, normal r_u x r_v and area element
+\begin{tikzpicture}[font=\small]
+\begin{scope}[scale=1.15]
+  \foreach \t in {0.5,1,1.5} {\draw[black!18] (\t,0) -- (\t,2); \draw[black!18] (0,\t) -- (2,\t);}
+  \fill[exteal!30] (1,1) rectangle (1.5,1.5);
+  \draw[keyblue, line width=0.8pt] (0,0) rectangle (2,2);
+  \draw[axis] (0,0) -- (2.5,0) node[right] {$u$};
+  \draw[axis] (0,0) -- (0,2.5) node[above] {$v$};
+  \fill (1,1) circle (1.2pt);
+  \node[below=1pt, font=\footnotesize] at (1.25,1) {$du$};
+  \node[left=1pt, font=\footnotesize] at (1,1.25) {$dv$};
+  \node[keyblue!80!black] at (0.45,1.75) {$D$};
+  \node[font=\sffamily\small] at (1,-0.75) {parameter domain};
+\end{scope}
+\draw[-{Stealth[length=3mm]}, line width=1pt, navy] (3.3,1.4) to[bend left=20] node[above] {$\mathbf{r}(u,v)$} (4.8,1.4);
+\begin{scope}[shift={(7.2cm,-0.9cm)}, x={(-0.78cm,-0.62cm)}, y={(1.5cm,0cm)}, z={(0cm,1.5cm)}]
+  \draw[axis] (0,0,0) -- (2.7,0,0) node[below left=-2pt] {$x$};
+  \draw[axis] (0,0,0) -- (0,2.7,0) node[right] {$y$};
+  \draw[axis] (0,0,0) -- (0,0,2.3) node[above] {$z$};
+  \fill[keyblue!10] plot[domain=0:2, samples=15] (\x,0,{1+0.3*\x}) -- plot[domain=0:2, samples=15] (2,\x,{1.6-0.2*\x*\x})
+     -- plot[domain=2:0, samples=15] (\x,2,{0.2+0.3*\x}) -- plot[domain=2:0, samples=15] (0,\x,{1-0.2*\x*\x}) -- cycle;
+  \foreach \u in {0,0.5,...,2} \draw[keyblue!55] plot[domain=0:2, samples=15] (\u,\x,{1+0.3*\u-0.2*\x*\x});
+  \foreach \v in {0,0.5,...,2} \draw[keyblue!55] plot[domain=0:2, samples=10] (\x,\v,{1+0.3*\x-0.2*\v*\v});
+  % tangent parallelogram at (u,v) = (1,1): P = (1,1,1.1), r_u = (1,0,0.3), r_v = (0,1,-0.4)
+  \coordinate (P) at (1,1,1.1);
+  \fill[exteal!35, opacity=0.85] (P) -- ++(0.5,0,0.15) -- ++(0,0.5,-0.2) -- ++(-0.5,0,-0.15) -- cycle;
+  \draw[exteal!80!black] (P) -- ++(0.5,0,0.15) -- ++(0,0.5,-0.2) -- ++(-0.5,0,-0.15) -- cycle;
+  \draw[vec, navy] (P) -- ++(1,0,0.3) node[below left=-2pt] {$\mathbf{r}_u$};
+  \draw[vec, navy] (P) -- ++(0,1,-0.4) node[right] {$\mathbf{r}_v$};
+  \draw[vec, deeppurple] (P) -- ++(-0.3,0.4,1) node[above] {$\mathbf{r}_u\times\mathbf{r}_v$};
+  \fill (P) circle (1.2pt);
+  \node[font=\footnotesize, exteal!80!black, anchor=north] at (2.4,1.6,0) {$dS=\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$};
+  \node[keyblue!80!black] at (0,2.25,0.05) {$S$};
+\end{scope}
+\end{tikzpicture}

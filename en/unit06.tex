@@ -1,0 +1,112 @@
+%% ======================================================================
+% Unit 6  §13.2  Line Integrals
+%% ======================================================================
+\unit{§13.2}{Line Integrals}{Line Integrals {\normalfont(§13.2)}}{}{§13.2\quad Line Integrals}
+
+\section{Key Concepts}
+
+\begin{defbox}{Line Integrals with Respect to Arc Length}
+Let $C$ be a smooth curve with parametrization
+\[
+\mathbf{r}(t)=\langle x(t),y(t),z(t)\rangle,\qquad a\le t\le b.
+\]
+
+The arc length element $ds=\|\mathbf{r}'(t)\|\,dt$ uses the speed. Thus
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\int_C f\,ds&=\int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt \\
+  &=\int_a^b f(x(t),y(t),z(t))\sqrt{x'(t)^2+y'(t)^2+z'(t)^2}\,dt.
+\end{aligned}
+$
+\end{keyformula}
+
+If $C=C_1\cup\cdots\cup C_n$ is piecewise smooth, add the integrals over its smooth pieces.
+
+\end{defbox}
+\begin{defbox}{Line Integrals with Respect to Coordinates}
+Write the components $P,Q,R$ as functions of the parameter, with $P(t)=P(\mathbf{r}(t))$, and similarly for the other components.
+
+\begin{keyformula}
+$\displaystyle
+\int_C (P\,dx+Q\,dy+R\,dz)=\int_a^b [P(t)x'(t)+Q(t)y'(t)+R(t)z'(t)]\,dt.
+$
+\end{keyformula}
+
+The line segment from $\mathbf{r}_0$ to $\mathbf{r}_1$ has parametrization
+\[
+\mathbf{r}(t)=(1-t)\mathbf{r}_0+t\mathbf{r}_1,\qquad 0\le t\le1.
+\]
+
+\end{defbox}
+\concepthead{Orientation}
+Reversing the direction of traversal preserves arc length and reverses the signs of coordinate integrals and work.
+\[
+\begin{aligned}
+\int_{-C} f\,ds&=\int_C f\,ds,\qquad \int_{-C} f\,dx=-\int_C f\,dx, \\
+\int_{-C}\mathbf{F}\cdot d\mathbf{r}&=-\int_C\mathbf{F}\cdot d\mathbf{r}.
+\end{aligned}
+\]
+
+\begin{defbox}{Work Done by a Vector Field}
+Let $\mathbf{F}=\langle P,Q,R\rangle$ and let $\mathbf{T}$ be the unit tangent in the direction of motion. The work done by the field is
+
+\begin{keyformula}
+$\displaystyle
+\begin{aligned}
+\int_C \mathbf{F}\cdot d\mathbf{r} &= \int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt \\
+  &= \int_C \mathbf{F}\cdot\mathbf{T}\,ds = \int_C(P\,dx+Q\,dy+R\,dz)
+\end{aligned}
+$
+\end{keyformula}
+
+\end{defbox}
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\input{figures/fig-line-integral}
+\end{adjustbox}
+\caption{(a) The velocity $\mathbf{r}'(t)$ is tangent to $C$ and points in the direction of motion; $\mathbf{T}=\mathbf{r}'/\|\mathbf{r}'\|$. (b) The vector $d\mathbf{r}=\mathbf{r}'(t)\,dt$ is a small directed displacement, while $ds=\|d\mathbf{r}\|$ is its length. Work adds up the tangential components $\mathbf{F}\cdot\mathbf{T}\,ds=\mathbf{F}\cdot d\mathbf{r}$.}
+\label{fig:en:fig-line-integral}
+\end{figure}
+
+\Needspace{16\baselineskip}
+\section{Worked Examples}
+
+\begin{example}{An Arc Length Integral}
+Let $C$ be the upper half of the unit circle $x^2 + y^2 = 1$, where $y \ge 0$. Evaluate $\int_C (2 + x^2 y) \, ds$.
+
+\end{example}
+\solution
+
+Parametrize $C$ by $x = \cos t, \; y = \sin t \; (0 \le t \le \pi)$. Then $ds = \sqrt{(-\sin t)^2 + (\cos t)^2} \, dt = dt$.
+\[
+\begin{aligned}
+\int_C (2 + x^2 y) \, ds &= \int_0^\pi (2 + \cos^2 t \sin t) \, dt \\
+  &= \left[ 2t - \frac{\cos^3 t}{3} \right]_0^\pi = \boxed{2\pi + \frac{2}{3}}
+\end{aligned}
+\]
+
+\begin{example}{Work along a Space Curve}
+Given $\mathbf{F}(x, y, z) = xy\mathbf{i} + yz\mathbf{j} + zx\mathbf{k}$ and the curve $C$ parametrized by $\mathbf{r}(t) = t\mathbf{i} + t^2\mathbf{j} + t^3\mathbf{k} \; (0 \le t \le 1)$, evaluate $\int_C \mathbf{F} \cdot d\mathbf{r}$.
+
+\end{example}
+\solution
+
+The velocity is $\mathbf{r}'(t) = \mathbf{i} + 2t\mathbf{j} + 3t^2\mathbf{k}$, and the field along the curve is $\mathbf{F}(\mathbf{r}(t)) = t^3\mathbf{i} + t^5\mathbf{j} + t^4\mathbf{k}$.
+\[
+\begin{aligned}
+\int_C \mathbf{F} \cdot d\mathbf{r} &= \int_0^1 \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t) \, dt \\
+  &= \int_0^1 (t^3 + 2t^6 + 3t^6) \, dt \\
+  &= \int_0^1 (t^3 + 5t^6) \, dt \\
+  &= \left[ \frac{t^4}{4} + \frac{5t^7}{7} \right]_0^1 = \boxed{\frac{27}{28}}
+\end{aligned}
+\]
+
+\section[Think Further — What happens if we reverse direction on a circle?]{Think Further}
+\begin{thinkbox}{What happens if we reverse direction on a circle?}
+
+Travel once counterclockwise around the unit circle with $\mathbf{r}(t)=(\cos t,\sin t)$. For $\mathbf{F}=(-y,x)$, we have $\mathbf{F}(\mathbf{r}(t))=\mathbf{r}'(t)$. Both length and work equal $2\pi$. Traveling clockwise preserves speed and reverses the tangent, so the length is $2\pi$ and the work is $-2\pi$.
+
+\end{thinkbox}
